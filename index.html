@@ -1,596 +1,829 @@
 <!doctype html>
-<html lang="ko" data-wide>
+<html lang="ko">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>키즈텐 성장 리포트</title>
+<meta name="color-scheme" content="light" />
+<title>키즈텐 성장 리포트 | 무료 성장 진단</title>
 <style>
   :root {
-    --bg: #FAF7F2;
+    --navy-900: #0A1F3C;
+    --navy-800: #0E2A4E;
+    --navy-700: #173A66;
+    --navy-600: #24508A;
+    --emerald-700: #0B6B57;
+    --emerald-600: #0E8068;
+    --emerald-500: #12A184;
+    --emerald-50: #E8F5F1;
+    --gold-700: #8A6A16;
+    --gold-600: #B88A1E;
+    --gold-500: #C9A227;
+    --gold-300: #E4C463;
+    --gold-100: #FBF3DC;
+    --gold-50: #FFFCF3;
+    --bg: #F2F5F8;
     --surface: #FFFFFF;
-    --surface-soft: #F2EDE4;
-    --ink: #1C2420;
-    --ink-muted: #5A665F;
-    --line: #E2DDD3;
-    --brand: #1B4332;
-    --brand-mid: #2D6A4F;
-    --brand-soft: #E8F3EC;
-    --accent: #D97706;
-    --accent-soft: #FEF3C7;
-    --danger: #B91C1C;
-    --radius: 16px;
-    --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-    --font-serif: 'Hahmlet', Georgia, serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --surface-2: #F7F9FB;
+    --ink: #10203A;
+    --muted: #5A6B82;
+    --line: #DDE4EC;
+    --line-strong: #C6D1DE;
+    --danger: #B42318;
+    --danger-bg: #FDECEA;
+    --radius: 22px;
+    --radius-sm: 14px;
+    --shadow-sm: 0 1px 2px rgba(16, 32, 58, .05), 0 2px 8px rgba(16, 32, 58, .05);
+    --shadow-md: 0 12px 32px rgba(10, 31, 60, .10);
+    --font-sans: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-serif: 'Hahmlet', 'Nanum Myeongjo', Georgia, 'Noto Serif CJK KR', serif;
+    --font-num: 'Pretendard', 'Segoe UI', 'Malgun Gothic', 'Noto Sans CJK KR', system-ui, sans-serif;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #121714;
-      --surface: #1A211D;
-      --surface-soft: #222B26;
-      --ink: #EEF2EE;
-      --ink-muted: #9CA8A1;
-      --line: #2C3831;
-      --brand: #52B788;
-      --brand-mid: #74C69D;
-      --brand-soft: #1B3327;
-      --accent: #F59E0B;
-      --accent-soft: #3B2B12;
-      --danger: #F87171;
-    }
-  }
+
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   html, body {
     margin: 0; padding: 0;
-    background: var(--bg);
+    background:
+      radial-gradient(900px 520px at 88% -6%, rgba(14, 128, 104, .10), transparent 62%),
+      radial-gradient(760px 460px at -8% 6%, rgba(23, 58, 102, .10), transparent 62%),
+      var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
   }
-  .wrap {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
-  }
+  button { font-family: inherit; }
+  .hidden { display: none !important; }
+
+  /* ---------- Top bar ---------- */
   header.topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 4px 0 14px;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 18px;
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(242, 245, 248, .86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(221, 228, 236, .9);
   }
-  .brand-mark {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 700;
-    font-size: 15px;
-    letter-spacing: -0.02em;
-    color: var(--brand);
+  .topbar-inner {
+    max-width: 820px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 20px;
   }
-  .brand-dot {
-    width: 10px; height: 10px; border-radius: 50%;
-    background: var(--accent);
-    display: inline-block;
+  .brand { display: flex; align-items: center; gap: 9px; }
+  .brand-mark { display: inline-flex; width: 30px; height: 30px; }
+  .brand-name { font-weight: 800; font-size: 17px; letter-spacing: -.02em; color: var(--navy-800); }
+  .brand-sep { width: 1px; height: 14px; background: var(--line-strong); }
+  .brand-sub { font-weight: 700; font-size: 14px; color: var(--muted); letter-spacing: -.01em; }
+  .top-pill {
+    font-size: 12.5px; font-weight: 700; color: var(--emerald-700);
+    background: var(--emerald-50); border: 1px solid rgba(14, 128, 104, .18);
+    padding: 5px 12px; border-radius: 999px; white-space: nowrap;
   }
-  .mode-btn {
-    background: var(--surface-soft);
-    color: var(--ink-muted);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
+
+  /* ---------- Layout ---------- */
+  .wrap {
+    max-width: 820px; margin: 0 auto;
+    padding: 22px 20px calc(40px + env(safe-area-inset-bottom));
   }
-  .mode-btn.active {
-    background: var(--brand);
-    color: #fff;
-    border-color: var(--brand);
-  }
+
+  /* ---------- Hero ---------- */
   .hero {
-    margin-bottom: 18px;
+    position: relative; overflow: hidden;
+    background: linear-gradient(140deg, var(--navy-900) 0%, var(--navy-800) 52%, #12546A 100%);
+    color: #fff;
+    border-radius: 26px;
+    padding: 34px 34px 30px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-md);
   }
+  .hero-copy { position: relative; z-index: 2; max-width: 560px; }
   .hero-kicker {
     display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--brand-mid);
-    background: var(--brand-soft);
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 10px;
+    font-size: 12.5px; font-weight: 700; letter-spacing: -.01em;
+    color: var(--gold-300);
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(228, 196, 99, .35);
+    padding: 4px 12px; border-radius: 999px;
+    margin-bottom: 14px;
   }
-  h1 {
+  .hero h1 {
     font-family: var(--font-serif);
-    font-size: 26px;
-    line-height: 1.3;
-    margin: 0 0 8px;
-    letter-spacing: -0.02em;
+    font-size: 34px; line-height: 1.3; letter-spacing: -.03em;
+    margin: 0 0 10px; font-weight: 800;
   }
-  .hero-sub {
-    margin: 0 0 12px;
-    color: var(--ink-muted);
-    font-size: 15px;
+  .hero h1 .hl {
+    color: var(--gold-300);
+    box-shadow: inset 0 -10px 0 rgba(228, 196, 99, .16);
+    padding: 0 2px;
   }
-  .trust-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    font-size: 12px;
-    color: var(--ink-muted);
-  }
+  .hero-sub { margin: 0 0 16px; font-size: 15.5px; color: rgba(255, 255, 255, .82); line-height: 1.6; }
+  .trust-pills { display: flex; flex-wrap: wrap; gap: 7px; }
   .trust-pills span {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 4px 10px;
+    font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, .92);
+    background: rgba(255, 255, 255, .10);
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 999px; padding: 5px 12px;
   }
+  .hero-art {
+    position: absolute; right: -30px; top: 50%; transform: translateY(-50%);
+    width: 300px; height: 300px; opacity: .95; pointer-events: none;
+  }
+  .hero-art svg { width: 100%; height: 100%; display: block; }
+
+  /* ---------- Trust strip ---------- */
+  .trust-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .trust-box {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm);
+    padding: 11px 12px; font-size: 13px; font-weight: 700; color: var(--navy-800);
+    box-shadow: var(--shadow-sm); text-align: center;
+  }
+  .trust-box svg { flex: none; }
+
+  /* ---------- Step bar ---------- */
+  .stepbar {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm);
+    padding: 12px 16px; margin-bottom: 16px; box-shadow: var(--shadow-sm);
+  }
+  .step { display: flex; align-items: center; gap: 9px; flex: none; opacity: .55; transition: opacity .2s; }
+  .step.active { opacity: 1; }
+  .step.done { opacity: 1; }
+  .step-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800;
+    border: 1.5px solid var(--line-strong); color: var(--muted); background: var(--surface);
+    flex: none;
+  }
+  .step.active .step-num { background: var(--navy-800); border-color: var(--navy-800); color: #fff; }
+  .step.done .step-num { background: var(--emerald-600); border-color: var(--emerald-600); color: #fff; }
+  .step-cap { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; color: var(--muted); line-height: 1.2; }
+  .step.active .step-cap { color: var(--emerald-700); }
+  .step-name { font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.3; white-space: nowrap; }
+  .step-line { flex: 1 1 12px; min-width: 8px; height: 2px; border-radius: 2px; background: var(--line); }
+
+  /* ---------- Cards ---------- */
   .card {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    padding: 18px;
-    margin-bottom: 14px;
+    padding: 24px 24px 22px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
   }
-  .card-title {
-    font-size: 17px;
-    font-weight: 700;
-    margin: 0 0 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  .card-eyebrow {
+    font-size: 11.5px; font-weight: 800; letter-spacing: .08em;
+    color: var(--emerald-700); margin-bottom: 6px;
   }
-  .field { margin-bottom: 14px; }
+  .card-eyebrow.gold { color: var(--gold-700); }
+  .card-title { font-size: 21px; font-weight: 800; letter-spacing: -.02em; margin: 0 0 6px; color: var(--navy-900); line-height: 1.35; }
+  .card-desc { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
+
+  /* ---------- Fields ---------- */
+  .field { margin-bottom: 17px; }
   .field:last-child { margin-bottom: 0; }
-  label.lbl {
-    display: block;
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 6px;
+  .lbl { display: block; font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 7px; letter-spacing: -.01em; }
+  .req {
+    display: inline-block; font-size: 11px; font-weight: 800; color: #fff;
+    background: var(--emerald-600); border-radius: 6px; padding: 1px 6px; margin-left: 4px;
+    vertical-align: 1px;
   }
-  .hint {
-    font-size: 12px;
-    color: var(--ink-muted);
-    font-weight: 400;
-    margin-left: 6px;
+  .opt {
+    display: inline-block; font-size: 11px; font-weight: 800; color: var(--muted);
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; margin-left: 4px;
+    vertical-align: 1px;
   }
-  input[type="number"], input[type="tel"], input[type="text"], select {
+  .hint { font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+  .hint-inline { font-size: 12px; font-weight: 500; color: var(--muted); margin-left: 6px; }
+
+  input[type="number"], input[type="tel"], input[type="text"], input[type="date"], select, textarea {
     width: 100%;
-    padding: 12px 14px;
-    font-size: 16px;
-    border-radius: 12px;
-    border: 1px solid var(--line);
-    background: var(--bg);
-    color: var(--ink);
-    font-family: inherit;
-  }
-  .seg {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  .seg button, .chip-btn {
-    padding: 11px 12px;
-    border-radius: 12px;
-    border: 1px solid var(--line);
-    background: var(--bg);
-    color: var(--ink);
-    font-size: 15px;
+    min-height: 54px;
+    padding: 13px 16px;
+    font-size: 17px;
     font-weight: 600;
-    cursor: pointer;
+    color: var(--ink);
+    background: #fff;
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--radius-sm);
     font-family: inherit;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+    -webkit-appearance: none;
+    appearance: none;
   }
-  .seg button.selected, .chip-btn.selected {
-    background: var(--brand);
+  input::placeholder, textarea::placeholder { color: #9AA9BB; font-weight: 500; }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--emerald-500);
+    box-shadow: 0 0 0 4px rgba(18, 161, 132, .14);
+  }
+  input:disabled { background: var(--surface-2); color: #9AA9BB; }
+  textarea { min-height: 96px; resize: vertical; line-height: 1.55; }
+  input[type="date"] { min-height: 54px; }
+  .unit-wrap { position: relative; }
+  .unit-wrap input { padding-right: 46px; }
+  .unit {
+    position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+    font-size: 14px; font-weight: 700; color: var(--muted); pointer-events: none;
+  }
+
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .seg button, .chip-btn {
+    min-height: 54px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--line-strong);
+    background: #fff;
+    color: var(--ink);
+    font-size: 16px; font-weight: 700;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s, box-shadow .15s;
+  }
+  .seg button:hover { border-color: var(--navy-600); }
+  .seg button.selected {
+    background: var(--navy-800);
+    border-color: var(--navy-800);
     color: #fff;
-    border-color: var(--brand);
+    box-shadow: 0 6px 16px rgba(14, 42, 78, .22);
   }
-  .row-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+  .chip-btn { min-height: 54px; padding: 0 16px; font-size: 15px; white-space: nowrap; }
+  .chip-btn.selected { background: var(--emerald-50); border-color: var(--emerald-600); color: var(--emerald-700); }
+
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row-growth { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: stretch; }
+
+  .age-chip {
+    display: inline-block; margin-top: 8px;
+    font-size: 13px; font-weight: 700; color: var(--muted);
+    background: var(--surface-2); border: 1px solid var(--line);
+    padding: 4px 11px; border-radius: 999px;
   }
-  .row-growth {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 8px;
-    align-items: stretch;
+  .age-chip.valid { color: var(--emerald-700); background: var(--emerald-50); border-color: rgba(14, 128, 104, .2); }
+  .age-chip.invalid { color: var(--gold-700); background: var(--gold-100); border-color: rgba(201, 162, 39, .3); }
+
+  /* ---------- Buttons ---------- */
+  .btn-primary, .btn-gold, .btn-secondary {
+    width: 100%; min-height: 58px;
+    border-radius: 16px; border: none;
+    font-size: 17px; font-weight: 800; letter-spacing: -.01em;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: transform .08s, box-shadow .15s, filter .15s;
   }
   .btn-primary {
-    width: 100%;
-    padding: 15px 18px;
-    border-radius: 14px;
-    border: none;
-    background: var(--brand);
+    background: linear-gradient(135deg, var(--emerald-500), var(--emerald-700));
     color: #fff;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    font-family: inherit;
+    box-shadow: 0 8px 22px rgba(11, 107, 87, .28);
   }
-  .btn-primary:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+  .btn-primary:hover { filter: brightness(1.04); }
+  .btn-primary:active, .btn-gold:active { transform: translateY(1px); }
+  .btn-primary:disabled, .btn-gold:disabled { opacity: .55; cursor: not-allowed; }
+  .btn-gold {
+    background: linear-gradient(135deg, #E0BC55 0%, var(--gold-500) 55%, #AE821A 100%);
+    color: var(--navy-900);
+    box-shadow: 0 10px 24px rgba(184, 138, 30, .32);
+    font-size: 17px; line-height: 1.35; padding: 8px 16px;
   }
+  .btn-gold:hover { filter: brightness(1.03); }
   .btn-secondary {
-    width: 100%;
-    padding: 12px 16px;
-    border-radius: 12px;
-    border: 1px solid var(--line);
-    background: var(--surface-soft);
-    color: var(--ink);
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
+    min-height: 50px; font-size: 15px;
+    background: var(--surface); color: var(--navy-800);
+    border: 1.5px solid var(--line-strong);
   }
-  .trust-strip {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-  .trust-box {
-    background: var(--surface-soft);
-    border-radius: 12px;
-    padding: 10px 12px;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--ink);
-    text-align: center;
-  }
-  .result-hero {
-    text-align: center;
-    padding: 10px 0 6px;
-  }
+  .btn-secondary:hover { border-color: var(--navy-600); }
+  .btn-arrow { font-size: 18px; font-weight: 700; }
+  .micro-note { font-size: 12px; color: var(--muted); text-align: center; margin: 10px 0 0; line-height: 1.55; }
+
+  /* ---------- Result ---------- */
+  .result-hero { text-align: center; padding: 6px 0 2px; }
   .result-tag {
-    font-size: 13px;
-    color: var(--ink-muted);
-    margin-bottom: 6px;
+    display: inline-block; font-size: 13.5px; font-weight: 700; color: var(--navy-700);
+    background: var(--surface-2); border: 1px solid var(--line);
+    padding: 5px 14px; border-radius: 999px; margin-bottom: 10px;
   }
   .big-pct {
     font-family: var(--font-serif);
-    font-size: 30px;
-    font-weight: 700;
-    color: var(--brand);
-    margin: 0 0 6px;
+    font-size: 27px; font-weight: 800; color: var(--navy-900);
+    margin: 0 0 4px; letter-spacing: -.02em;
   }
   .big-pct .num {
-    font-family: var(--font-mono);
-    font-size: 36px;
-    color: var(--accent);
+    font-family: var(--font-num);
+    font-size: 46px; font-weight: 900; line-height: 1;
+    color: var(--gold-600); margin: 0 3px;
+    font-variant-numeric: tabular-nums;
   }
+  .res-avg { font-size: 13.5px; color: var(--muted); }
+  .pct-scale { max-width: 430px; margin: 18px auto 2px; }
+  .pct-track {
+    position: relative; height: 10px; border-radius: 999px;
+    background: linear-gradient(90deg, #D8E3F0 0%, #A9D8CB 46%, var(--emerald-500) 74%, var(--emerald-700) 100%);
+  }
+  .pct-marker {
+    position: absolute; top: 50%; left: 50%;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #fff; border: 6px solid var(--gold-500);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 8px rgba(10, 31, 60, .28);
+  }
+  .pct-labels { display: flex; justify-content: space-between; margin-top: 9px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+
   .chart-wrap {
-    margin: 14px 0;
-    background: var(--bg);
+    margin: 16px 0 14px;
+    background: linear-gradient(180deg, #FBFCFE 0%, #F1F5F9 100%);
     border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 10px;
+    border-radius: 16px;
+    padding: 12px 10px 8px;
   }
   .chart-wrap svg { width: 100%; height: auto; display: block; }
   .interp-box {
-    background: var(--brand-soft);
+    background: var(--emerald-50);
+    border-left: 4px solid var(--emerald-500);
     border-radius: 12px;
-    padding: 12px 14px;
-    font-size: 14px;
-    margin-top: 10px;
+    padding: 13px 15px;
+    font-size: 14.5px; line-height: 1.6; color: #123B33;
   }
+  .speed-note { font-size: 13.5px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
+
+  /* ---------- Lock card ---------- */
   .lock-card {
-    border: 2px solid var(--brand);
+    border: 1.5px solid #E7D49A;
+    background: linear-gradient(180deg, var(--gold-50) 0%, #FFFFFF 190px);
     position: relative;
   }
-  .lock-list {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 14px;
+  .lock-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+  .lock-icon {
+    flex: none; width: 42px; height: 42px; border-radius: 12px;
+    background: var(--navy-800); display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 14px rgba(14, 42, 78, .25);
   }
+  .lock-title { font-size: 19px; font-weight: 800; letter-spacing: -.02em; margin: 0; line-height: 1.4; color: var(--navy-900); }
+  .lock-title span { color: var(--gold-700); }
+  .lock-list { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 7px; }
   .lock-list li {
-    padding: 8px 10px;
-    border-radius: 10px;
-    background: var(--surface-soft);
-    margin-bottom: 6px;
-    font-size: 14px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    display: flex; align-items: center; gap: 9px;
+    background: #fff; border: 1px solid #EDE0BA; border-radius: 12px;
+    padding: 10px 12px; font-size: 14.5px; font-weight: 600; color: var(--ink);
   }
+  .lock-list li .ck {
+    flex: none; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--gold-100); color: var(--gold-700);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 900;
+  }
+  .unlock-form { border-top: 1px dashed var(--line-strong); padding-top: 18px; }
+  .form-head { font-size: 15px; font-weight: 800; color: var(--navy-800); margin-bottom: 12px; letter-spacing: -.01em; }
   .agree-box {
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 12px;
-    margin-bottom: 10px;
-    font-size: 13px;
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm);
+    padding: 13px 14px; margin-bottom: 12px;
   }
-  .agree-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    cursor: pointer;
-    font-weight: 600;
-  }
-  .agree-row input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--brand); }
-  .agree-detail {
-    margin: 6px 0 0 26px;
-    font-size: 12px;
-    color: var(--ink-muted);
-  }
-  .mkt-channels {
-    display: flex;
-    gap: 14px;
-    margin: 8px 0 0 26px;
-    flex-wrap: wrap;
-    font-size: 13px;
-  }
-  .mkt-channels label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
-  .report-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .metric-box {
-    background: var(--surface-soft);
-    border-radius: 12px;
-    padding: 12px;
-  }
-  .metric-box .k { font-size: 12px; color: var(--ink-muted); }
-  .metric-box .v { font-size: 18px; font-weight: 700; font-family: var(--font-mono); color: var(--brand); margin-top: 2px; }
-  .time-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
+  .agree-row { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+  .agree-row input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--emerald-600); flex: none; }
+  .agree-title { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+  .agree-detail { margin: 7px 0 0 32px; font-size: 12px; color: var(--muted); line-height: 1.65; }
+
+  /* ---------- Errors / banners ---------- */
+  .err-msg {
+    display: flex; gap: 8px; align-items: flex-start;
+    background: var(--danger-bg); color: var(--danger);
+    border: 1px solid rgba(180, 35, 24, .18); border-radius: 12px;
+    padding: 11px 13px; font-size: 13.5px; font-weight: 700; line-height: 1.5;
     margin: 10px 0 12px;
   }
-  .time-grid button {
-    padding: 9px 4px;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    background: var(--bg);
-    color: var(--ink);
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
+  .err-msg .err-ico {
+    flex: none; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%;
+    background: var(--danger); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 900;
   }
-  .time-grid button.selected {
-    background: var(--brand);
-    color: #fff;
-    border-color: var(--brand);
+  .banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    border-radius: 14px; padding: 12px 15px; font-size: 14px; font-weight: 700; line-height: 1.55;
+    margin-bottom: 14px;
   }
-  .err-msg {
-    color: var(--danger);
-    font-size: 13px;
-    font-weight: 600;
-    margin: 8px 0 0;
+  .banner-text { flex: 1 1 220px; }
+  .banner.pending { background: var(--surface-2); color: var(--navy-700); border: 1px solid var(--line); }
+  .banner.ok { background: var(--emerald-50); color: var(--emerald-700); border: 1px solid rgba(14, 128, 104, .25); }
+  .banner.warn { background: var(--gold-100); color: var(--gold-700); border: 1px solid rgba(201, 162, 39, .35); }
+  .banner.err { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(180, 35, 24, .2); }
+  .banner-btn {
+    flex: none;
+    border: none; border-radius: 10px;
+    background: var(--danger); color: #fff;
+    padding: 9px 14px; font-size: 13.5px; font-weight: 800; cursor: pointer;
   }
-  .ok-banner {
-    background: var(--brand-soft);
-    color: var(--brand);
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 600;
-    margin-top: 8px;
+  .banner-btn:disabled { opacity: .55; cursor: not-allowed; }
+
+  /* ---------- Full report ---------- */
+  .report-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .report-top .card-title { margin-bottom: 0; }
+  .unlocked-badge {
+    flex: none;
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12.5px; font-weight: 800; color: var(--emerald-700);
+    background: var(--emerald-50); border: 1px solid rgba(14, 128, 104, .25);
+    padding: 6px 12px; border-radius: 999px;
   }
+  .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .metric {
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 16px; padding: 14px 15px;
+  }
+  .metric .k { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .metric .v { font-size: 20px; font-weight: 800; color: var(--navy-900); letter-spacing: -.02em; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .metric .v.em { color: var(--emerald-700); }
+  .habit-box {
+    background: var(--gold-50); border: 1px solid #EDE0BA; border-left: 5px solid var(--gold-500);
+    border-radius: 14px; padding: 15px 16px; margin: 14px 0 12px;
+  }
+  .habit-title { display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 800; color: var(--navy-900); margin-bottom: 6px; }
+  .habit-title .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-500); display: inline-block; }
+  #fullHabit { font-size: 14.5px; line-height: 1.6; color: #3A3220; }
+  .checklist-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px; margin-bottom: 14px; }
+  .checklist-title { font-size: 15px; font-weight: 800; color: var(--navy-900); margin-bottom: 10px; }
+  #fullChecklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  #fullChecklist li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; line-height: 1.55; color: var(--ink); }
+  #fullChecklist li::before {
+    content: "✓"; flex: none;
+    width: 20px; height: 20px; border-radius: 50%; margin-top: 1px;
+    background: var(--emerald-50); color: var(--emerald-700);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 900;
+  }
+  .disclaimer { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.6; }
+
+  /* ---------- Footer ---------- */
   footer.legal {
-    margin-top: 22px;
-    padding-top: 14px;
+    margin-top: 22px; padding-top: 14px;
     border-top: 1px solid var(--line);
-    font-size: 11px;
-    color: var(--ink-muted);
-    line-height: 1.6;
+    font-size: 11.5px; color: var(--muted); line-height: 1.7;
   }
-  .hidden { display: none !important; }
-  /* Admin view */
-  .lead-item {
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 12px;
-    margin-bottom: 10px;
-    background: var(--bg);
+
+  /* ---------- Reveal ---------- */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .reveal { animation: fadeUp .32s ease both; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { animation: none; }
   }
-  .lead-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 6px;
-    font-weight: 700;
-    font-size: 14px;
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 680px) {
+    .wrap { padding: 14px 14px calc(36px + env(safe-area-inset-bottom)); }
+    .topbar-inner { padding: 10px 14px; }
+    .hero { padding: 24px 20px 22px; border-radius: 22px; }
+    .hero h1 { font-size: 27px; }
+    .hero-sub { font-size: 14.5px; }
+    .hero-art { display: none; }
+    .trust-box { font-size: 12px; padding: 10px 8px; }
+    .stepbar { padding: 10px 12px; gap: 6px; }
+    .step { gap: 6px; }
+    .step-num { width: 24px; height: 24px; font-size: 12px; }
+    .step-name { font-size: 12px; }
+    .step-cap { font-size: 9.5px; }
+    .card { padding: 18px 16px 18px; border-radius: 18px; }
+    .card-title { font-size: 19px; }
+    .big-pct { font-size: 22px; }
+    .big-pct .num { font-size: 40px; }
+    .metric .v { font-size: 18px; }
+    .lock-title { font-size: 17px; }
+    .btn-gold { font-size: 16px; }
+    input[type="number"], input[type="tel"], input[type="text"], input[type="date"], textarea { font-size: 16px; }
+    .hint-inline { display: block; margin: 3px 0 0; }
   }
-  .badge {
-    font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-weight: 700;
-  }
-  .script-box {
-    background: var(--surface-soft);
-    border-radius: 12px;
-    padding: 12px;
-    font-size: 13px;
-    white-space: pre-line;
-    margin-top: 8px;
+  @media (max-width: 360px) {
+    .step-cap { display: none; }
+    .trust-strip { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="topbar">
-    <div class="brand-mark"><span class="brand-dot"></span>키즈텐 성장 리포트</div>
-    <div style="font-size:12px; font-weight:700; color:var(--brand-mid);">무료 진단</div>
-  </header>
 
-  <!-- ================= CLIENT VIEW ================= -->
-  <main id="clientView">
-    <section class="hero">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 30 30">
+          <rect width="30" height="30" rx="9" fill="#0E2A4E"/>
+          <path d="M15 22v-8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M15 14c0-4.2 3.2-6.8 7.4-7.4 0 4.2-2.6 7.4-7.4 7.4Z" fill="#E4C463"/>
+          <path d="M15 16.2c0-3.2-2.2-5.4-6-6 0 3.2 2.2 6 6 6Z" fill="#12A184"/>
+        </svg>
+      </span>
+      <span class="brand-name">키즈텐</span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-sub">성장 리포트</span>
+    </div>
+    <span class="top-pill">무료 진단</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-copy">
       <div class="hero-kicker">질병관리청 2017 소아청소년 성장도표 기준</div>
-      <h1>우리 아이, 지금 잘 크고 있을까요?</h1>
-      <p class="hero-sub">자녀 나이와 키만 넣으면, 또래 100명 중 어디쯤인지 40초 안에 확인할 수 있습니다.</p>
+      <h1>우리 아이, 또래에서<br /><span class="hl">지금 어디쯤</span> 크고 있을까요?</h1>
+      <p class="hero-sub">생년월일과 키만 입력하면 또래 100명 중 어디쯤인지, 18세 예상 키와 6개월 뒤 모습까지 40초 안에 확인할 수 있습니다.</p>
       <div class="trust-pills">
-        <span>무료</span>
-        <span>회원가입 없음</span>
-        <span>4~17세 보호자용</span>
+        <span>✓ 무료</span>
+        <span>✓ 회원가입 없음</span>
+        <span>✓ 만 4~17세</span>
       </div>
-    </section>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="170" cy="150" r="118" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>
+        <circle cx="170" cy="150" r="84" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+        <circle cx="170" cy="150" r="50" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"/>
+        <path d="M62 236 C 108 228, 128 190, 152 156 S 208 96, 260 78" fill="none" stroke="#E4C463" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 9"/>
+        <circle cx="152" cy="156" r="12" fill="rgba(228,196,99,.22)"/>
+        <circle cx="152" cy="156" r="6" fill="#E4C463"/>
+        <path d="M96 210 C 118 206, 132 190, 140 172" fill="none" stroke="rgba(18,161,132,.6)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
 
-    <div class="trust-strip">
-      <div class="trust-box">식약처 인정 기능성 원료 HT042 함유</div>
-      <div class="trust-box">전속 모델 서장훈</div>
+  <div class="trust-strip">
+    <div class="trust-box">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#E8F5F1"/><path d="M4.5 8.2l2.3 2.3 4.7-4.9" fill="none" stroke="#0B6B57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      식약처 인정 기능성 원료 HT042 함유
+    </div>
+    <div class="trust-box">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#FBF3DC"/><path d="M4.5 8.2l2.3 2.3 4.7-4.9" fill="none" stroke="#8A6A16" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      전속 모델 서장훈
+    </div>
+  </div>
+
+  <!-- ================= STEP BAR ================= -->
+  <nav class="stepbar" id="stepBar" aria-label="진행 단계">
+    <div class="step active" data-step="1">
+      <span class="step-num">1</span>
+      <div><div class="step-cap">STEP 1</div><div class="step-name">진단 정보</div></div>
+    </div>
+    <div class="step-line" aria-hidden="true"></div>
+    <div class="step" data-step="2">
+      <span class="step-num">2</span>
+      <div><div class="step-cap">STEP 2</div><div class="step-name">또래 위치 확인</div></div>
+    </div>
+    <div class="step-line" aria-hidden="true"></div>
+    <div class="step" data-step="3">
+      <span class="step-num">3</span>
+      <div><div class="step-cap">STEP 3</div><div class="step-name">맞춤 리포트</div></div>
+    </div>
+  </nav>
+
+  <!-- ================= STEP 1 : 진단 정보 ================= -->
+  <section class="card" id="stepForm">
+    <div class="card-eyebrow">STEP 1 · 성장 진단</div>
+    <h2 class="card-title">아이의 기본 정보를 알려주세요</h2>
+    <p class="card-desc">생년월일로 월령(개월 수)을 자동 계산해 질병관리청 성장도표에 정확히 대입합니다.</p>
+
+    <div class="field">
+      <label class="lbl">자녀 성별 <span class="req">필수</span></label>
+      <div class="seg" id="genderSeg" role="group" aria-label="자녀 성별">
+        <button type="button" data-val="M">남아</button>
+        <button type="button" data-val="F">여아</button>
+      </div>
     </div>
 
-    <!-- Step 1: 5문항 진단 -->
-    <section class="card" id="stepForm">
-      <h2 class="card-title">📏 5문항 성장 진단</h2>
+    <div class="field">
+      <label class="lbl" for="inpBirth">자녀 생년월일 <span class="req">필수</span></label>
+      <input type="date" id="inpBirth" />
+      <div class="age-chip" id="ageChip">예: 2018-05-12 · 월령을 자동 계산합니다</div>
+    </div>
 
-      <div class="field">
-        <label class="lbl" for="inpAge">Q1. 자녀 나이 <span class="hint">만 나이 (4~17세)</span></label>
-        <select id="inpAge">
-          <option value="">만 나이를 선택해 주세요</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label class="lbl">Q2. 자녀 성별</label>
-        <div class="seg" id="genderSeg">
-          <button type="button" data-val="M" class="selected">남아</button>
-          <button type="button" data-val="F">여아</button>
-        </div>
-      </div>
-
-      <div class="field">
-        <label class="lbl" for="inpHeight">Q3. 현재 키 (cm) <span class="hint">최근에 잰 키</span></label>
+    <div class="field">
+      <label class="lbl" for="inpHeight">자녀 현재 키 <span class="req">필수</span></label>
+      <div class="unit-wrap">
         <input type="number" id="inpHeight" inputmode="decimal" step="0.1" placeholder="예: 128.0" />
+        <span class="unit">cm</span>
       </div>
+    </div>
 
-      <div class="field">
-        <label class="lbl" for="inpGrowth1y">Q4. 최근 1년 동안 자란 키 (cm) <span class="hint">대략이어도 괜찮아요</span></label>
-        <div class="row-growth">
+    <div class="field">
+      <label class="lbl" for="inpGrowth1y">최근 1년 동안 자란 키 <span class="opt">선택</span></label>
+      <div class="row-growth">
+        <div class="unit-wrap">
           <input type="number" id="inpGrowth1y" inputmode="decimal" step="0.1" placeholder="예: 5.2" />
-          <button type="button" class="chip-btn" id="btnUnknownGrowth">모르겠어요</button>
+          <span class="unit">cm</span>
+        </div>
+        <button type="button" class="chip-btn" id="btnUnknownGrowth">모르겠어요</button>
+      </div>
+      <div class="hint">기억나지 않으면 비워 두세요. 또래 평균 성장 속도로 추정해 드립니다.</div>
+    </div>
+
+    <div class="field">
+      <label class="lbl">부모님 키 <span class="req">필수</span><span class="hint-inline">예상 키 및 성장 리포트 산출에 필요합니다</span></label>
+      <div class="row-2">
+        <div class="unit-wrap">
+          <input type="number" id="inpDad" inputmode="decimal" step="0.1" placeholder="아빠 키" aria-label="아빠 키 (cm)" />
+          <span class="unit">cm</span>
+        </div>
+        <div class="unit-wrap">
+          <input type="number" id="inpMom" inputmode="decimal" step="0.1" placeholder="엄마 키" aria-label="엄마 키 (cm)" />
+          <span class="unit">cm</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="err-msg hidden" id="formErr" role="alert"></div>
+
+    <button type="button" class="btn-primary" id="btnCalc">
+      <span>또래 위치 확인하기</span><span class="btn-arrow" aria-hidden="true">→</span>
+    </button>
+    <p class="micro-note">입력하신 정보는 성장 리포트 계산과 상담 목적으로만 사용됩니다.</p>
+  </section>
+
+  <!-- ================= STEP 2 : 결과 + 잠금 해제 ================= -->
+  <section id="stepPreview" class="hidden">
+
+    <div class="card reveal">
+      <div class="result-hero">
+        <div class="result-tag" id="resSummaryTag">만 8세 7개월 남아 · 128.0cm</div>
+        <div class="big-pct">또래 100명 중 <span class="num" id="resPctNum">62</span>번째</div>
+        <div class="res-avg" id="resAvgNote">질병관리청 또래 평균(50백분위): 127.9cm</div>
+        <div class="pct-scale" aria-hidden="true">
+          <div class="pct-track"><div class="pct-marker" id="pctMarker"></div></div>
+          <div class="pct-labels"><span>작은 편</span><span>평균</span><span>큰 편</span></div>
         </div>
       </div>
 
-      <div class="field">
-        <label class="lbl">Q5. 보호자 키 (선택) <span class="hint">예상 키 범위 참고용</span></label>
-        <div class="row-2">
-          <input type="number" id="inpDad" inputmode="decimal" step="0.1" placeholder="아빠 키 (cm)" />
-          <input type="number" id="inpMom" inputmode="decimal" step="0.1" placeholder="엄마 키 (cm)" />
+      <div class="chart-wrap" id="chartWrap"></div>
+
+      <div class="interp-box" id="resInterp"></div>
+      <div class="speed-note" id="resSpeedNote"></div>
+    </div>
+
+    <!-- 2단계: 잠금 + 자체 신청 폼 -->
+    <div class="card lock-card reveal" id="lockCard">
+      <div class="lock-head">
+        <div class="lock-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" stroke="#fff" stroke-width="2"/>
+            <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="#E4C463" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="15.5" r="1.6" fill="#E4C463"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-eyebrow gold">STEP 2 · 상세 리포트 잠금 해제</div>
+          <h2 class="lock-title">여기서부터는 <span>맞춤 성장 리포트</span>로 보내드립니다</h2>
         </div>
       </div>
 
-      <p class="err-msg hidden" id="formErr"></p>
-      <div style="margin-top:16px;">
-        <button type="button" class="btn-primary" id="btnCalc">결과 확인하기</button>
-      </div>
-    </section>
+      <ul class="lock-list">
+        <li><span class="ck" aria-hidden="true">✦</span>지금 속도가 이어지면, 18세에 어디쯤일까</li>
+        <li><span class="ck" aria-hidden="true">✦</span>6개월 뒤 예상 위치</li>
+        <li><span class="ck" aria-hidden="true">✦</span>우리 아이에게 먼저 챙겨야 할 생활 습관 1가지</li>
+        <li><span class="ck" aria-hidden="true">✦</span>연령별 성장기 영양·생활 체크리스트</li>
+        <li><span class="ck" aria-hidden="true">✦</span>또래 평균 성장 속도와 우리 아이 비교</li>
+      </ul>
 
-    <!-- Step 2: 1단계 결과 즉시 공개 + 잠금 -->
-    <section id="stepPreview" class="hidden">
-      <div class="card">
-        <div class="result-hero">
-          <div class="result-tag" id="resSummaryTag">만 8세 남아 · 128cm</div>
-          <div class="big-pct">또래 100명 중 <span class="num" id="resPctNum">62</span>번째</div>
-          <div style="font-size:13px; color:var(--ink-muted);" id="resAvgNote">또래 평균(50백분위): 127.9cm</div>
+      <div class="unlock-form">
+        <div class="form-head">신청 정보 입력</div>
+
+        <div class="field">
+          <label class="lbl" for="inpName">자녀이름 <span class="req">필수</span></label>
+          <input type="text" id="inpName" maxlength="20" placeholder="예: 김민준" autocomplete="name" />
         </div>
 
-        <div class="chart-wrap" id="chartWrap"></div>
-
-        <div class="interp-box" id="resInterp"></div>
-        <div style="font-size:13px; color:var(--ink-muted); margin-top:10px;" id="resSpeedNote"></div>
-      </div>
-
-      <!-- 2단계 잠금 -->
-      <div class="card lock-card" id="lockCard">
-        <h2 class="card-title">🔒 여기서부터는 성장 리포트로 보내드립니다</h2>
-        <ul class="lock-list">
-          <li>① 지금 속도가 이어지면, 18세에 어디쯤일까</li>
-          <li>② 6개월 뒤 예상 위치</li>
-          <li>③ 우리 아이에게 먼저 챙겨야 할 생활 습관 1가지</li>
-          <li>④ 연령별 성장기 영양 체크리스트</li>
-          <li>⑤ 또래 평균 성장 속도와 우리 아이 비교</li>
-        </ul>
-
-        <div class="interp-box" style="margin-bottom:14px;">
-          신청서에 <strong>자녀 이름·생년월일·현재 키·부모님 키</strong>를 적어 주시면,
-          또래와 비교한 우리 아이 성장 리포트를 문자로 보내 드립니다.<br />
-          키즈텐042 무료 샘플도 함께 신청하실 수 있습니다.
+        <div class="field">
+          <label class="lbl" for="inpPhone">연락받으실 휴대폰번호 <span class="req">필수</span></label>
+          <input type="tel" id="inpPhone" inputmode="numeric" maxlength="13" placeholder="010-0000-0000" autocomplete="tel" />
+          <div class="hint">성장 리포트와 샘플 안내를 받으실 번호입니다.</div>
         </div>
 
-        <button type="button" class="btn-primary" id="btnUnlock">성장 리포트 신청서 작성하기</button>
-        <p style="font-size:12px; color:var(--ink-muted); text-align:center; margin:8px 0 0;">
-          신청서는 새 창에서 열립니다. 작성해 주시면 담당 상담원이 순서대로 연락드립니다.
-        </p>
-        <div class="ok-banner hidden" id="formOpenedBanner">신청서가 새 창에서 열렸습니다. 작성을 마치시면 성장 리포트를 보내 드립니다.</div>
-        <p class="hidden" id="formFallback" style="font-size:13px; text-align:center; margin:10px 0 0;">
-          새 창이 열리지 않으면
-          <a id="formLinkFallback" href="https://docs.google.com/forms/d/e/1FAIpQLSftNC3nXNPa6dGC5aAcS0G5D-nrZcIc56yTyPNzUG_XFu6xOA/viewform" target="_blank" rel="noopener" style="color:var(--brand-mid); font-weight:700; text-decoration:underline;">여기를 눌러 신청서 열기</a>
-        </p>
-        <div style="margin-top:14px;">
-          <button type="button" class="btn-secondary" id="btnReset">다른 자녀 다시 진단하기</button>
+        <div class="field">
+          <label class="lbl" for="inpConcern">자녀 성장에 가장 고민되는 사항 <span class="opt">선택</span></label>
+          <textarea id="inpConcern" rows="3" maxlength="300" placeholder="예: 또래보다 작은 편이에요 / 잘 안 먹어요 / 잠이 늦어요. 편하게 적어 주세요."></textarea>
         </div>
+
+        <div class="agree-box">
+          <label class="agree-row" for="chkPrivacy">
+            <input type="checkbox" id="chkPrivacy" />
+            <span class="agree-title">[필수] 개인정보 수집 및 이용 동의</span>
+          </label>
+          <div class="agree-detail">
+            수집 항목: 자녀이름·연락처·성별·생년월일·현재 키·부모 키(아빠·엄마 키)<br />
+            이용 목적: 성장 리포트 제공, 상담 및 무료체험 샘플 안내<br />
+            보유 기간: 상담 종료 후 1년 또는 동의 철회 시까지
+          </div>
+        </div>
+
+        <div class="err-msg hidden" id="lockErr" role="alert"></div>
+
+        <button type="button" class="btn-gold" id="btnUnlock">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" stroke="#0A1F3C" stroke-width="2"/>
+            <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="#0A1F3C" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>성장 리포트 전체 보기 및 샘플 신청하기</span>
+        </button>
+        <p class="micro-note">신청 즉시 아래에서 상세 성장 리포트가 열리고, 키즈텐042 무료 샘플 신청이 함께 접수됩니다.</p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <footer class="legal">
-      (주)메디클레어 · 대표 신명미 · 사업자등록번호 654-88-01425<br />
-      본 제품은 질병의 예방 및 치료를 위한 의약품이 아닙니다. 섭취 전 알레르기 유발 물질을 확인하시고, 질환이 있거나 약을 복용 중인 경우 전문가와 상담하세요.
-    </footer>
-  </main>
+  <!-- ================= STEP 3 : 상세 리포트 ================= -->
+  <section id="stepFullReport" class="hidden">
 
-</div>
+    <div class="card reveal">
+      <div class="report-top">
+        <div>
+          <div class="card-eyebrow">STEP 3 · 잠금 해제 완료</div>
+          <h2 class="card-title">우리 아이 맞춤 성장 리포트</h2>
+        </div>
+        <span class="unlocked-badge">✓ 잠금 해제됨</span>
+      </div>
+
+      <div class="banner hidden" id="submitBanner" role="status"></div>
+
+      <div class="metric-grid">
+        <div class="metric"><div class="k">또래 위치</div><div class="v em" id="fullPct">62백분위</div></div>
+        <div class="metric"><div class="k">18세 예상 범위</div><div class="v" id="fullPred18">171 ~ 179cm</div></div>
+        <div class="metric"><div class="k">6개월 뒤 예상 위치</div><div class="v" id="fullPred6m">약 61백분위</div></div>
+        <div class="metric"><div class="k">또래 평균 1년 성장</div><div class="v" id="fullPeerSpeed">5.5cm/년</div></div>
+      </div>
+
+      <div class="interp-box" id="fullSpeedCompare"></div>
+
+      <div class="habit-box">
+        <div class="habit-title"><span class="dot" aria-hidden="true"></span>먼저 챙겨야 할 생활 습관 1가지</div>
+        <div id="fullHabit"></div>
+      </div>
+
+      <div class="checklist-box">
+        <div class="checklist-title">연령별 성장기 영양·생활 체크리스트</div>
+        <ul id="fullChecklist"></ul>
+      </div>
+
+      <p class="disclaimer">본 리포트는 질병관리청 2017 성장도표를 기준으로 한 통계적 참고 자료이며, 의학적 진단이 아닙니다.</p>
+    </div>
+
+    <button type="button" class="btn-secondary" id="btnReset">다른 자녀 다시 진단하기</button>
+  </section>
+
+  <footer class="legal">
+    (주)메디클레어 · 대표 신명미 · 사업자등록번호 654-88-01425<br />
+    본 제품은 질병의 예방 및 치료를 위한 의약품이 아닙니다. 섭취 전 알레르기 유발 물질을 확인하시고, 질환이 있거나 약을 복용 중인 경우 전문가와 상담하세요.
+  </footer>
+
+</main>
 
 <script src="growth-data.js"></script>
 <script>
-(function() {
+(function () {
+  "use strict";
+
+  /* =========================================================
+     설정 — Apps Script 배포 후 아래 값에 웹앱 URL을 붙여넣으세요.
+     예: "https://script.google.com/macros/s/AKfycb..../exec"
+     ========================================================= */
+  const APPS_SCRIPT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyJZzmcZhnxmGDYJZ4QkbDTF6_GQStf1j8rywb9b_G50uhBN_DPo79AboisBsESigrVWg/exec";
+
   const PCTS = window.GROWTH_PCTS; // [3,5,10,15,25,50,75,85,90,95,97]
-  const DATA = window.GROWTH_DATA;
+  const DATA = window.GROWTH_DATA; // 월령(36~216개월)별 신장 백분위수
+  const MIN_MONTH = 48;            // 만 4세
+  const MAX_MONTH = 216;           // 만 18세
 
-  // Fill age 4..17
-  const inpAge = document.getElementById("inpAge");
-  for (let a = 4; a <= 17; a++) {
-    const opt = document.createElement("option");
-    opt.value = String(a);
-    opt.textContent = `만 ${a}세`;
-    inpAge.appendChild(opt);
-  }
+  const $ = (id) => document.getElementById(id);
 
-  let state = {
-    gender: "M",
+  const state = {
+    gender: null,          // "M" | "F"
     unknownGrowth: false,
-    currentDiag: null,
+    diag: null,
+    submissionId: null,
+    payload: null,
+    saving: false,
+    saved: false,
   };
 
-  // Segmented controls
-  document.getElementById("genderSeg").addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-val]");
-    if (!btn) return;
-    state.gender = btn.dataset.val;
-    document.querySelectorAll("#genderSeg button").forEach(b => b.classList.toggle("selected", b === btn));
-  });
+  /* ---------- 날짜/월령 ---------- */
+  function todayLocal() {
+    const n = new Date();
+    return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  }
 
-  document.getElementById("btnUnknownGrowth").addEventListener("click", () => {
-    state.unknownGrowth = !state.unknownGrowth;
-    const btn = document.getElementById("btnUnknownGrowth");
-    const inp = document.getElementById("inpGrowth1y");
-    btn.classList.toggle("selected", state.unknownGrowth);
-    if (state.unknownGrowth) {
-      inp.value = "";
-      inp.disabled = true;
-    } else {
-      inp.disabled = false;
-    }
-  });
+  function monthsFromBirth(birthStr, today) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(birthStr || "");
+    if (!m) return null;
+    const y = +m[1], mo = +m[2], da = +m[3];
+    const b = new Date(y, mo - 1, da);
+    if (b.getFullYear() !== y || b.getMonth() !== mo - 1 || b.getDate() !== da) return null;
+    if (b > today) return null;
+    let months = (today.getFullYear() - y) * 12 + (today.getMonth() - (mo - 1));
+    if (today.getDate() < da) months -= 1;
+    return months;
+  }
 
-  // Percentile calculation from 2017 Korea Growth Chart
+  function ageText(months) {
+    const y = Math.floor(months / 12);
+    const r = months % 12;
+    return r ? "만 " + y + "세 " + r + "개월" : "만 " + y + "세";
+  }
+
+  /* ---------- 성장도표 계산 ---------- */
   function calcPercentile(gender, month, height) {
     const row = DATA[gender][String(month)];
     if (!row) return 50;
@@ -626,99 +859,222 @@
   }
 
   function buildGrowthSVG(gender, month, height) {
-    const W = 520, H = 220;
-    const padL = 42, padR = 26, padT = 18, padB = 28;
+    const W = 460, H = 240;
+    const padL = 40, padR = 32, padT = 16, padB = 32;
     const minM = 48, maxM = 216;
     const minH = 90, maxH = 190;
     const xOf = (m) => padL + ((m - minM) / (maxM - minM)) * (W - padL - padR);
     const yOf = (h) => H - padB - ((h - minH) / (maxH - minH)) * (H - padT - padB);
 
     const curveIdxs = [
-      { idx: 0, label: "3", color: "#94A3B8", dash: "3,3" },
-      { idx: 4, label: "25", color: "#64748B", dash: "4,3" },
-      { idx: 5, label: "50", color: "#2D6A4F", dash: "" },
-      { idx: 6, label: "75", color: "#64748B", dash: "4,3" },
-      { idx: 10, label: "97", color: "#94A3B8", dash: "3,3" },
+      { idx: 0, label: "3", color: "#A9B8C9", dash: "3,3" },
+      { idx: 4, label: "", color: "#93A6BC", dash: "4,3" },
+      { idx: 5, label: "50", color: "#0E8068", dash: "" },
+      { idx: 6, label: "", color: "#93A6BC", dash: "4,3" },
+      { idx: 10, label: "97", color: "#A9B8C9", dash: "3,3" },
     ];
 
     let paths = "";
-    curveIdxs.forEach(c => {
+    curveIdxs.forEach((c) => {
       let d = "";
       for (let m = minM; m <= maxM; m += 6) {
         const val = DATA[gender][String(m)][c.idx];
         d += (m === minM ? "M" : "L") + xOf(m).toFixed(1) + "," + yOf(val).toFixed(1);
       }
       const endVal = DATA[gender][String(maxM)][c.idx];
-      paths += `<path d="${d}" fill="none" stroke="${c.color}" stroke-width="${c.idx === 5 ? 2.2 : 1.2}" ${c.dash ? `stroke-dasharray="${c.dash}"` : ""}/>`;
-      paths += `<text x="${xOf(maxM) + 4}" y="${yOf(endVal) + 3}" font-size="10" fill="${c.color}">${c.label}</text>`;
+      paths += '<path d="' + d + '" fill="none" stroke="' + c.color + '" stroke-width="' + (c.idx === 5 ? 2.6 : 1.3) + '"' + (c.dash ? ' stroke-dasharray="' + c.dash + '"' : "") + "/>";
+      if (c.label) {
+        paths += '<text x="' + (xOf(maxM) + 6) + '" y="' + (yOf(endVal) + 4) + '" font-size="14" font-weight="' + (c.idx === 5 ? "800" : "600") + '" fill="' + c.color + '">' + c.label + "</text>";
+      }
     });
 
     let grid = "";
-    [100, 120, 140, 160, 180].forEach(hv => {
+    [100, 120, 140, 160, 180].forEach((hv) => {
       const y = yOf(hv);
-      grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="currentColor" stroke-opacity="0.08"/>`;
-      grid += `<text x="${padL - 6}" y="${y + 3}" font-size="10" text-anchor="end" fill="currentColor" fill-opacity="0.5">${hv}</text>`;
+      grid += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#10203A" stroke-opacity="0.07"/>';
+      grid += '<text x="' + (padL - 6) + '" y="' + (y + 4) + '" font-size="13" font-weight="600" text-anchor="end" fill="#5A6B82" fill-opacity="0.9">' + hv + "</text>";
     });
-    [4, 6, 8, 10, 12, 14, 16, 18].forEach(yr => {
+    [4, 6, 8, 10, 12, 14, 16, 18].forEach((yr) => {
       const x = xOf(yr * 12);
-      grid += `<text x="${x}" y="${H - 8}" font-size="10" text-anchor="middle" fill="currentColor" fill-opacity="0.55">${yr}세</text>`;
+      grid += '<text x="' + x + '" y="' + (H - 10) + '" font-size="13.5" font-weight="600" text-anchor="middle" fill="#5A6B82" fill-opacity="0.95">' + yr + "세</text>";
     });
 
     const cx = xOf(month), cy = yOf(height);
-    const dot = `
-      <circle cx="${cx}" cy="${cy}" r="8" fill="#D97706" fill-opacity="0.22"/>
-      <circle cx="${cx}" cy="${cy}" r="4.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.5"/>
-    `;
-    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${grid}${paths}${dot}</svg>`;
+    const dot =
+      '<circle cx="' + cx + '" cy="' + cy + '" r="9" fill="#C9A227" fill-opacity="0.22"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="4.8" fill="#C9A227" stroke="#FFFFFF" stroke-width="1.8"/>';
+    return '<svg viewBox="0 0 ' + W + " " + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="또래 성장곡선 위 우리 아이 위치">' + grid + paths + dot + "</svg>";
   }
 
-  // Step 1 -> Step 2
-  document.getElementById("btnCalc").addEventListener("click", () => {
-    const errEl = document.getElementById("formErr");
-    errEl.classList.add("hidden");
+  /* ---------- 단계 표시 ---------- */
+  function setStep(n) {
+    document.querySelectorAll("#stepBar .step").forEach((el) => {
+      const s = +el.dataset.step;
+      el.classList.toggle("active", s === n);
+      el.classList.toggle("done", s < n);
+      if (s === n) el.setAttribute("aria-current", "step");
+      else el.removeAttribute("aria-current");
+      const num = el.querySelector(".step-num");
+      if (num) num.textContent = s < n ? "✓" : String(s);
+    });
+  }
 
-    const age = parseInt(inpAge.value, 10);
-    const height = parseFloat(document.getElementById("inpHeight").value);
-    const g1yRaw = document.getElementById("inpGrowth1y").value;
-    const growth1y = (!state.unknownGrowth && g1yRaw !== "") ? parseFloat(g1yRaw) : null;
-    const dad = parseFloat(document.getElementById("inpDad").value) || null;
-    const mom = parseFloat(document.getElementById("inpMom").value) || null;
+  /* ---------- 성별 선택 ---------- */
+  $("genderSeg").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-val]");
+    if (!btn) return;
+    state.gender = btn.dataset.val;
+    document.querySelectorAll("#genderSeg button").forEach((b) => b.classList.toggle("selected", b === btn));
+    refreshAgeChip();
+  });
 
-    if (!age || age < 4 || age > 17) {
-      errEl.textContent = "자녀 만 나이(4~17세)를 선택해 주세요.";
-      errEl.classList.remove("hidden"); return;
+  /* ---------- 생년월일 → 월령 칩 ---------- */
+  function refreshAgeChip() {
+    const chip = $("ageChip");
+    const birth = $("inpBirth").value;
+    chip.classList.remove("valid", "invalid");
+    if (!birth) {
+      chip.textContent = "예: 2018-05-12 · 월령을 자동 계산합니다";
+      return;
     }
-    if (!height || height < 80 || height > 210) {
-      errEl.textContent = "현재 키(cm)를 정확히 입력해 주세요.";
-      errEl.classList.remove("hidden"); return;
+    const months = monthsFromBirth(birth, todayLocal());
+    if (months === null || months < MIN_MONTH || months > MAX_MONTH) {
+      chip.classList.add("invalid");
+      chip.textContent = months === null
+        ? "생년월일을 다시 확인해 주세요."
+        : "만 4세~17세 자녀 기준입니다 (" + months + "개월)";
+      return;
+    }
+    chip.classList.add("valid");
+    const gLabel = state.gender === "M" ? "남아" : state.gender === "F" ? "여아" : "";
+    chip.textContent = ageText(months) + " (" + months + "개월)" + (gLabel ? " · " + gLabel : "") + " · 자동 계산됨";
+  }
+  $("inpBirth").addEventListener("input", refreshAgeChip);
+  $("inpBirth").addEventListener("change", refreshAgeChip);
+
+  /* ---------- '모르겠어요' ---------- */
+  $("btnUnknownGrowth").addEventListener("click", () => {
+    state.unknownGrowth = !state.unknownGrowth;
+    const btn = $("btnUnknownGrowth");
+    const inp = $("inpGrowth1y");
+    btn.classList.toggle("selected", state.unknownGrowth);
+    if (state.unknownGrowth) {
+      inp.value = "";
+      inp.disabled = true;
+    } else {
+      inp.disabled = false;
+    }
+  });
+
+  /* ---------- 전화번호 자동 하이픈 ---------- */
+  function formatPhone(v) {
+    const n = String(v).replace(/\D/g, "").slice(0, 11);
+    if (n.length < 4) return n;
+    if (n.length < 8) return n.slice(0, 3) + "-" + n.slice(3);
+    if (n.length === 11) return n.slice(0, 3) + "-" + n.slice(3, 7) + "-" + n.slice(7);
+    return n.slice(0, 3) + "-" + n.slice(3, 6) + "-" + n.slice(6);
+  }
+  $("inpPhone").addEventListener("input", (e) => {
+    e.target.value = formatPhone(e.target.value);
+  });
+
+  function parseNum(v) {
+    if (v === null || v === undefined) return null;
+    const s = String(v).trim().replace(",", ".");
+    if (s === "") return null;
+    const n = Number(s);
+    return isFinite(n) ? n : null;
+  }
+
+  function showErr(el, msg) {
+    el.textContent = "";
+    const icon = document.createElement("span");
+    icon.setAttribute("aria-hidden", "true");
+    icon.className = "err-ico";
+    icon.textContent = "!";
+    const t = document.createElement("span");
+    t.textContent = msg;
+    el.appendChild(icon);
+    el.appendChild(t);
+    el.classList.remove("hidden");
+  }
+  function hideErr(el) {
+    el.classList.add("hidden");
+    el.textContent = "";
+  }
+
+  /* ---------- STEP 1 → STEP 2 ---------- */
+  $("btnCalc").addEventListener("click", () => {
+    const errEl = $("formErr");
+    hideErr(errEl);
+
+    const birth = $("inpBirth").value;
+    const height = parseNum($("inpHeight").value);
+    const g1yRaw = $("inpGrowth1y").value;
+    const growth1y = state.unknownGrowth ? null : parseNum(g1yRaw);
+    const dad = parseNum($("inpDad").value);
+    const mom = parseNum($("inpMom").value);
+
+    if (!state.gender) {
+      showErr(errEl, "자녀 성별을 선택해 주세요.");
+      return;
+    }
+    if (!birth) {
+      showErr(errEl, "자녀 생년월일을 입력해 주세요. (예: 2018-05-12)");
+      return;
+    }
+    const month = monthsFromBirth(birth, todayLocal());
+    if (month === null) {
+      showErr(errEl, "자녀 생년월일을 정확히 입력해 주세요. (예: 2018-05-12)");
+      return;
+    }
+    if (month < MIN_MONTH || month > MAX_MONTH) {
+      showErr(errEl, "만 4세~17세 자녀의 생년월일을 입력해 주세요.");
+      return;
+    }
+    if (height === null || height < 70 || height > 210) {
+      showErr(errEl, "자녀 현재 키(cm)를 정확히 입력해 주세요. (예: 128)");
+      return;
+    }
+    if (growth1y !== null && (growth1y < 0 || growth1y > 30)) {
+      showErr(errEl, "최근 1년 동안 자란 키(cm)는 0~30 사이로 입력해 주세요.");
+      return;
+    }
+    if (dad === null || dad < 120 || dad > 220) {
+      showErr(errEl, "아빠 키(cm)를 입력해 주세요. (예: 175)");
+      return;
+    }
+    if (mom === null || mom < 120 || mom > 220) {
+      showErr(errEl, "엄마 키(cm)를 입력해 주세요. (예: 162)");
+      return;
     }
 
-    const month = age * 12 + 6; // 만 나이 중간치(예: 만 8세 -> 102개월)
-    const pct = calcPercentile(state.gender, month, height);
-    const avg50 = DATA[state.gender][String(month)][5];
+    const g = state.gender;
+    const pct = calcPercentile(g, month, height);
+    const avg50 = DATA[g][String(month)][5];
+    const peerSpeed = +(DATA[g][String(month)][5] - DATA[g][String(month - 12)][5]).toFixed(1);
 
-    // Peer 1y growth speed (from month-12 to month, 50th percentile)
-    const peerSpeed = +(DATA[state.gender][String(month)][5] - DATA[state.gender][String(month - 12)][5]).toFixed(1);
-
-    // 18y prediction
-    const pred18Mid = heightAtPercentile(state.gender, 216, pct);
+    const pred18Mid = heightAtPercentile(g, 216, pct);
     const pred18Low = Math.round(pred18Mid - 3.5);
     const pred18High = Math.round(pred18Mid + 3.5);
 
-    // 6m prediction
     const estH6m = growth1y !== null ? (height + growth1y * 0.5) : (height + peerSpeed * 0.5);
-    const pct6m = calcPercentile(state.gender, Math.min(216, month + 6), estH6m);
+    const pct6m = calcPercentile(g, Math.min(216, month + 6), estH6m);
 
-    state.currentDiag = {
-      age, gender: state.gender, height, growth1y, dad, mom,
-      month, pct, avg50, peerSpeed, pred18Low, pred18High, pct6m,
+    state.diag = {
+      birthDate: birth, month, ageText: ageText(month), gender: g, height, growth1y, dad, mom,
+      pct, avg50, peerSpeed, pred18Low, pred18High, pct6m,
     };
+    state.submissionId = null; // 새 진단 → 새 제출ID
+    state.payload = null;
+    state.saved = false;
 
-    const gLabel = state.gender === "M" ? "남아" : "여아";
-    document.getElementById("resSummaryTag").textContent = `만 ${age}세 ${gLabel} · ${height.toFixed(1)}cm`;
-    document.getElementById("resPctNum").textContent = String(pct);
-    document.getElementById("resAvgNote").textContent = `질병관리청 또래 평균(50백분위): ${avg50.toFixed(1)}cm`;
-    document.getElementById("chartWrap").innerHTML = buildGrowthSVG(state.gender, month, height);
+    const gLabel = g === "M" ? "남아" : "여아";
+    $("resSummaryTag").textContent = state.diag.ageText + " " + gLabel + " · " + height.toFixed(1) + "cm";
+    $("resPctNum").textContent = String(pct);
+    $("resAvgNote").textContent = "질병관리청 또래 평균(50백분위): " + avg50.toFixed(1) + "cm";
+    $("chartWrap").innerHTML = buildGrowthSVG(g, month, height);
+    $("pctMarker").style.left = Math.max(4, Math.min(96, pct)) + "%";
 
     let interp = "";
     if (pct < 25) {
@@ -728,57 +1084,300 @@
     } else {
       interp = "지금 위치는 또래보다 큰 편에 속합니다. 현재 곡선이 안정적으로 유지되고 있는지 수면·영양 균형을 함께 살펴보세요.";
     }
-    document.getElementById("resInterp").textContent = interp;
+    $("resInterp").textContent = interp;
 
-    const speedNote = growth1y !== null
-      ? `위치보다 중요한 건 자라는 속도예요. 1년 동안 ${growth1y.toFixed(1)}cm 자랐다면, 또래 평균(${peerSpeed}cm)과 비교해 앞으로의 흐름을 함께 봐야 합니다.`
-      : `위치보다 중요한 건 자라는 속도예요. 또래 평균 연간 성장 속도(${peerSpeed}cm)와 비교한 맞춤 리포트를 아래에서 받아보세요.`;
-    document.getElementById("resSpeedNote").textContent = speedNote;
+    $("resSpeedNote").textContent = growth1y !== null
+      ? "위치보다 중요한 건 자라는 속도예요. 1년 동안 " + growth1y.toFixed(1) + "cm 자랐다면, 또래 평균(" + peerSpeed + "cm)과 비교해 앞으로의 흐름을 함께 봐야 합니다."
+      : "위치보다 중요한 건 자라는 속도예요. 또래 평균 연간 성장 속도(" + peerSpeed + "cm)와 비교한 맞춤 리포트를 아래에서 받아보세요.";
 
-    document.getElementById("stepPreview").classList.remove("hidden");
-    document.getElementById("stepPreview").scrollIntoView({ behavior: "smooth", block: "start" });
+    // 이전 잠금 해제 화면이 남아 있으면 초기화
+    $("stepFullReport").classList.add("hidden");
+    $("lockCard").classList.remove("hidden");
+    $("submitBanner").classList.add("hidden");
+    $("stepPreview").classList.remove("hidden");
+    setStep(2);
+    $("stepPreview").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
-  // Step 2 -> 성장 리포트 신청서(구글폼) 열기
-  const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSftNC3nXNPa6dGC5aAcS0G5D-nrZcIc56yTyPNzUG_XFu6xOA/viewform";
+  /* =========================================================
+     STEP 2 → STEP 3 : 저장 + 잠금 해제
+     ========================================================= */
+  function isWebhookReady() {
+    return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/.test(APPS_SCRIPT_WEBHOOK_URL);
+  }
 
-  document.getElementById("btnUnlock").addEventListener("click", () => {
-    const banner = document.getElementById("formOpenedBanner");
-    const fallback = document.getElementById("formFallback");
-    const win = window.open(FORM_URL, "_blank");
-    if (win) {
-      win.opener = null;
-      banner.classList.remove("hidden");
-      fallback.classList.add("hidden");
-      document.getElementById("lockCard").scrollIntoView({ behavior: "smooth", block: "start" });
-    } else {
-      banner.classList.add("hidden");
-      fallback.classList.remove("hidden");
+  function makeSubmissionId() {
+    if (window.crypto && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+    return "K" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  }
+
+  function buildPayload(d) {
+    if (!state.submissionId) state.submissionId = makeSubmissionId();
+    const gLabel = d.gender === "M" ? "남아" : "여아";
+    return {
+      submissionId: state.submissionId,
+      submittedAt: new Date().toISOString(),
+      childName: $("inpName").value.trim(),
+      phone: $("inpPhone").value.trim(),
+      gender: gLabel,
+      birthDate: d.birthDate,
+      ageMonths: d.month,
+      ageLabel: d.ageText,
+      heightCm: d.height,
+      growth1yCm: d.growth1y,          // null = 모름(또래 평균으로 추정)
+      dadHeightCm: d.dad,
+      momHeightCm: d.mom,
+      concern: $("inpConcern").value.trim(),
+      privacyConsent: "동의합니다",
+      percentile: d.pct,
+      pred18Low: d.pred18Low,
+      pred18High: d.pred18High,
+      pct6m: d.pct6m,
+      peerSpeedCm: d.peerSpeed,
+      source: "성장리포트 자체폼 v2 (index-v2-sheet)",
+    };
+  }
+
+  // CORS 프리플라이트를 피하려고 Content-Type을 text/plain으로 보내고, 본문은 JSON 문자열입니다.
+  async function postLead(payload) {
+    let res = null;
+    let netErr = null;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15000);
+    try {
+      res = await fetch(APPS_SCRIPT_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+        redirect: "follow",
+        signal: ctrl.signal,
+      });
+    } catch (e) {
+      netErr = e;
+    } finally {
+      clearTimeout(timer);
     }
+
+    if (netErr) {
+      if (netErr.name === "AbortError") throw new Error("시간 초과");
+      // 응답을 읽지 못하는 CORS 상황 대비: 같은 제출ID로 no-cors 1회 재전송(스크립트가 중복 저장을 막음)
+      await fetch(APPS_SCRIPT_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+      });
+      return { ok: true, mode: "opaque" };
+    }
+
+    const text = await res.text();
+    let json = null;
+    try { json = JSON.parse(text); } catch (_) { /* JSON이 아닌 응답 허용 */ }
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    if (json && json.ok === false) throw new Error(json.error || "저장 오류");
+    return json || { ok: true };
+  }
+
+  function showBanner(kind, text) {
+    const b = $("submitBanner");
+    b.className = "banner " + kind;
+    b.innerHTML = "";
+    const span = document.createElement("div");
+    span.className = "banner-text";
+    span.textContent = text;
+    b.appendChild(span);
+    if (kind === "err") {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "banner-btn";
+      btn.id = "btnRetrySave";
+      btn.textContent = state.saving ? "저장 중…" : "다시 저장하기";
+      btn.disabled = state.saving;
+      btn.addEventListener("click", retrySave);
+      b.appendChild(btn);
+    }
+  }
+
+  async function sendPayload(payload) {
+    if (state.saving) return;
+    state.saving = true;
+    showBanner("pending", "신청 내용을 구글 시트에 저장하는 중입니다…");
+    let ok = false;
+    try {
+      await postLead(payload);
+      ok = true;
+    } catch (err) {
+      ok = false;
+    }
+    state.saving = false;
+    if (ok) {
+      state.saved = true;
+      showBanner("ok", "신청이 접수되었습니다. 성장 리포트와 키즈텐042 무료 샘플 신청이 함께 접수되었으며, 담당 상담원이 순번대로 연락드립니다.");
+    } else {
+      state.saved = false;
+      showBanner("err", "신청 저장에 실패했습니다. 네트워크를 확인하신 뒤 ‘다시 저장하기’를 눌러 주세요. (상세 리포트는 정상적으로 열려 있습니다.)");
+    }
+  }
+
+  async function retrySave() {
+    if (state.saving || !state.payload) return;
+    state.payload.submittedAt = new Date().toISOString();
+    await sendPayload(state.payload);
+  }
+
+  function renderFullReport(d) {
+    $("fullPct").textContent = d.pct + "백분위";
+    $("fullPred18").textContent = d.pred18Low + " ~ " + d.pred18High + "cm";
+    $("fullPred6m").textContent = "약 " + d.pct6m + "백분위";
+    $("fullPeerSpeed").textContent = d.peerSpeed + "cm/년";
+
+    let speedMsg = "";
+    if (d.growth1y !== null) {
+      const diff = +(d.growth1y - d.peerSpeed).toFixed(1);
+      if (diff >= 0.5) {
+        speedMsg = "최근 1년 성장(" + d.growth1y + "cm)이 또래 평균(" + d.peerSpeed + "cm)보다 빠른 편입니다. 현재 생활 리듬을 유지하며 6개월 뒤 다시 확인해 보세요.";
+      } else if (diff <= -0.5) {
+        speedMsg = "최근 1년 성장(" + d.growth1y + "cm)이 또래 평균(" + d.peerSpeed + "cm)보다 조금 느린 편입니다. 6개월 단위로 기록해 일시적 정체인지 흐름인지 확인해 보는 것을 권합니다.";
+      } else {
+        speedMsg = "최근 1년 성장(" + d.growth1y + "cm)이 또래 평균(" + d.peerSpeed + "cm)과 비슷한 안정적인 속도입니다.";
+      }
+    } else {
+      speedMsg = ageText(d.month) + " 또래 평균 성장 속도는 연간 약 " + d.peerSpeed + "cm입니다. 지금부터 6개월 단위로 키를 기록하면 우리 아이의 고유 속도를 정확히 파악할 수 있습니다.";
+    }
+    if (d.dad && d.mom) {
+      const midParent = d.gender === "M" ? (d.dad + d.mom + 13) / 2 : (d.dad + d.mom - 13) / 2;
+      speedMsg += " (참고: 부모 키 기준 유전적 예상치 약 " + midParent.toFixed(1) + "cm)";
+    }
+    $("fullSpeedCompare").textContent = speedMsg;
+
+    $("fullHabit").textContent = d.pct < 35
+      ? "잠드는 시간을 지금보다 30분 앞당겨 보세요. 깊은 수면 단계에서 성장과 관련된 생리적 리듬이 가장 활발합니다."
+      : "매일 같은 시간에 자고 일어나는 규칙적인 수면과 주 3회 이상 가벼운 줄넘기·스트레칭을 유지해 보세요.";
+
+    const years = Math.floor(d.month / 12);
+    const items = years <= 7
+      ? [
+          "매일 달걀·우유·생선 등 양질의 단백질 1~2회 챙기기",
+          "취침 2시간 전 단 간식·야식 줄이기",
+          "오후 10시 이전 취침 습관 들이기",
+          "하루 20~30분 햇볕 쬐며 야외 활동하기",
+          "편식 없이 채소·칼슘 식품 번갈아 먹기",
+        ]
+      : years <= 12
+      ? [
+          "아침 식사 거르지 않고 단백질·탄수화물 균형 맞추기",
+          "주 3회 이상 30분 이상 유산소·점프 운동(줄넘기·농구)",
+          "스마트폰·TV는 취침 1시간 전 끄기",
+          "탄산음료 대신 물·우유 섭취 늘리기",
+          "3~6개월마다 같은 시간대에 키 측정해 기록하기",
+        ]
+      : [
+          "수면 시간 최소 7시간 이상 확보하기",
+          "가공식품·패스트푸드 줄이고 단백질·칼슘·비타민D 챙기기",
+          "장시간 앉아 있을 때 1시간마다 스트레칭하기",
+          "스트레스 관리와 규칙적인 식사 시간 지키기",
+          "성장 속도 변화가 크면 전문의 상담 고려하기",
+        ];
+    const ul = $("fullChecklist");
+    ul.innerHTML = "";
+    items.forEach((txt) => {
+      const li = document.createElement("li");
+      li.textContent = txt;
+      ul.appendChild(li);
+    });
+
+    $("lockCard").classList.add("hidden");
+    $("stepFullReport").classList.remove("hidden");
+    setStep(3);
+    $("stepFullReport").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  $("btnUnlock").addEventListener("click", async () => {
+    const errEl = $("lockErr");
+    hideErr(errEl);
+
+    const d = state.diag;
+    if (!d) return;
+
+    const name = $("inpName").value.trim();
+    const phone = $("inpPhone").value.trim();
+    const digits = phone.replace(/\D/g, "");
+    const agree = $("chkPrivacy").checked;
+
+    if (!name) {
+      showErr(errEl, "자녀이름을 입력해 주세요.");
+      return;
+    }
+    if (digits.length < 10 || digits.length > 11 || digits.indexOf("01") !== 0) {
+      showErr(errEl, "연락받으실 휴대폰번호를 정확히 입력해 주세요. (예: 010-1234-5678)");
+      return;
+    }
+    if (!agree) {
+      showErr(errEl, "[필수] 개인정보 수집 및 이용에 동의해 주세요.");
+      return;
+    }
+
+    state.payload = buildPayload(d);
+    state.saved = false;
+
+    // ① 먼저 잠금 해제 — 상세 리포트를 즉시 열어 보여줍니다.
+    renderFullReport(d);
+
+    // ② 동시에 구글 시트로 저장
+    if (!isWebhookReady()) {
+      showBanner("warn", "미리보기 모드입니다 — 아직 Apps Script 주소(APPS_SCRIPT_WEBHOOK_URL)가 연결되지 않아 이 신청은 저장되지 않았습니다. 주소를 연결하면 구글 시트에 자동 저장됩니다.");
+      return;
+    }
+    await sendPayload(state.payload);
   });
 
-
-
-
-
-  document.getElementById("btnReset").addEventListener("click", () => {
-    document.getElementById("stepPreview").classList.add("hidden");
-    document.getElementById("formOpenedBanner").classList.add("hidden");
-    document.getElementById("formFallback").classList.add("hidden");
-    document.getElementById("formErr").classList.add("hidden");
-    document.getElementById("inpAge").value = "";
-    document.getElementById("inpHeight").value = "";
-    document.getElementById("inpGrowth1y").value = "";
-    document.getElementById("inpGrowth1y").disabled = false;
-    document.getElementById("inpDad").value = "";
-    document.getElementById("inpMom").value = "";
-    document.getElementById("btnUnknownGrowth").classList.remove("selected");
+  /* ---------- 다시 진단 ---------- */
+  $("btnReset").addEventListener("click", () => {
+    state.gender = null;
     state.unknownGrowth = false;
-    state.gender = "M";
-    document.querySelectorAll("#genderSeg button").forEach(b => b.classList.toggle("selected", b.dataset.val === "M"));
-    state.currentDiag = null;
+    state.diag = null;
+    state.submissionId = null;
+    state.payload = null;
+    state.saved = false;
+
+    $("inpBirth").value = "";
+    $("inpHeight").value = "";
+    $("inpGrowth1y").value = "";
+    $("inpGrowth1y").disabled = false;
+    $("inpDad").value = "";
+    $("inpMom").value = "";
+    $("inpName").value = "";
+    $("inpPhone").value = "";
+    $("inpConcern").value = "";
+    $("chkPrivacy").checked = false;
+
+    $("btnUnknownGrowth").classList.remove("selected");
+    document.querySelectorAll("#genderSeg button").forEach((b) => b.classList.remove("selected"));
+    refreshAgeChip();
+
+    hideErr($("formErr"));
+    hideErr($("lockErr"));
+    $("stepPreview").classList.add("hidden");
+    $("stepFullReport").classList.add("hidden");
+    $("lockCard").classList.remove("hidden");
+    $("submitBanner").classList.add("hidden");
+    $("submitBanner").className = "banner hidden";
+    $("lockErr").classList.add("hidden");
+
+    setStep(1);
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
+
+  /* ---------- 초기화 ---------- */
+  (function init() {
+    const today = todayLocal();
+    const pad = (n) => String(n).padStart(2, "0");
+    const iso = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    const minDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+    $("inpBirth").min = iso(minDate);
+    $("inpBirth").max = iso(today);
+    setStep(1);
+  })();
 
 })();
 </script>
