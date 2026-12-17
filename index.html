@@ -426,10 +426,7 @@
 <div class="wrap">
   <header class="topbar">
     <div class="brand-mark"><span class="brand-dot"></span>키즈텐 성장 리포트</div>
-    <div style="display:flex; gap:6px;">
-      <button type="button" class="mode-btn active" id="btnModeClient">진단 화면</button>
-      <button type="button" class="mode-btn" id="btnModeAdmin">상담 DB <span id="adminCountBadge">0</span></button>
-    </div>
+    <div style="font-size:12px; font-weight:700; color:var(--brand-mid);">무료 진단</div>
   </header>
 
   <!-- ================= CLIENT VIEW ================= -->
@@ -522,113 +519,25 @@
           <li>⑤ 또래 평균 성장 속도와 우리 아이 비교</li>
         </ul>
 
-        <div class="field">
-          <label class="lbl">리포트 받으실 방법</label>
-          <div class="seg" id="channelSeg">
-            <button type="button" data-val="문자" class="selected">문자로 받기</button>
-            <button type="button" data-val="카카오톡">카카오톡으로 받기</button>
-          </div>
+        <div class="interp-box" style="margin-bottom:14px;">
+          신청서에 <strong>자녀 이름·생년월일·현재 키·부모님 키</strong>를 적어 주시면,
+          또래와 비교한 우리 아이 성장 리포트를 문자로 보내 드립니다.<br />
+          키즈텐042 무료 샘플도 함께 신청하실 수 있습니다.
         </div>
 
-        <div class="field">
-          <label class="lbl" for="inpPhone">보호자 연락처</label>
-          <input type="tel" id="inpPhone" inputmode="tel" maxlength="13" placeholder="010-0000-0000" />
-        </div>
-
-        <div class="agree-box">
-          <label class="agree-row">
-            <input type="checkbox" id="chkPrivacy" />
-            <span>[필수] 개인정보 수집·이용 동의</span>
-          </label>
-          <div class="agree-detail">
-            수집 항목: 보호자 연락처, 자녀 만 나이·성별·현재 키·최근 1년 성장 / 이용 목적: 성장 리포트 작성·발송 및 (신청 시) 성장 상담 / 보유 기간: 목적 달성 후 1년 (거부 시 리포트 발송이 어렵습니다)
-          </div>
-        </div>
-
-        <div class="agree-box">
-          <label class="agree-row">
-            <input type="checkbox" id="chkMktAll" />
-            <span>[선택] 광고성 정보 수신 동의</span>
-          </label>
-          <div class="agree-detail">동의하지 않으셔도 성장 리포트는 받으실 수 있습니다.</div>
-          <div class="mkt-channels">
-            <label><input type="checkbox" id="chkMktSms" /> 문자</label>
-            <label><input type="checkbox" id="chkMktKakao" /> 카카오톡</label>
-            <label><input type="checkbox" id="chkMktCall" /> 전화</label>
-          </div>
-        </div>
-
-        <p class="err-msg hidden" id="lockErr"></p>
-        <div style="margin-top:12px;">
-          <button type="button" class="btn-primary" id="btnUnlock">성장 리포트 받기</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Step 3: 잠금 해제된 전체 리포트 + 상담 신청(선택) -->
-    <section id="stepFullReport" class="hidden">
-      <div class="card">
-        <h2 class="card-title">📋 우리 아이 맞춤 성장 리포트</h2>
-        <div class="report-grid">
-          <div class="metric-box">
-            <div class="k">또래 위치</div>
-            <div class="v" id="fullPct">62백분위</div>
-          </div>
-          <div class="metric-box">
-            <div class="k">18세 예상 범위</div>
-            <div class="v" id="fullPred18">171 ~ 179cm</div>
-          </div>
-          <div class="metric-box">
-            <div class="k">6개월 뒤 예상 위치</div>
-            <div class="v" id="fullPred6m">약 61백분위</div>
-          </div>
-          <div class="metric-box">
-            <div class="k">또래 평균 1년 성장</div>
-            <div class="v" id="fullPeerSpeed">5.5cm/년</div>
-          </div>
-        </div>
-
-        <div class="interp-box" id="fullSpeedCompare" style="margin-bottom:12px;"></div>
-
-        <div style="border-top:1px solid var(--line); padding-top:12px; margin-top:12px;">
-          <div style="font-weight:700; font-size:15px; margin-bottom:6px;">먼저 챙겨야 할 생활 습관 1가지</div>
-          <div id="fullHabit" style="font-size:14px;"></div>
-        </div>
-
-        <div style="border-top:1px solid var(--line); padding-top:12px; margin-top:12px;">
-          <div style="font-weight:700; font-size:15px; margin-bottom:6px;">연령별 성장기 영양·생활 체크리스트</div>
-          <ul id="fullChecklist" style="margin:0; padding-left:18px; font-size:14px;"></ul>
-        </div>
-
-        <p style="font-size:12px; color:var(--ink-muted); margin:12px 0 0;">
-          본 리포트는 질병관리청 2017 성장도표를 기준으로 한 통계적 참고 자료이며, 의학적 진단이 아닙니다.
+        <button type="button" class="btn-primary" id="btnUnlock">성장 리포트 신청서 작성하기</button>
+        <p style="font-size:12px; color:var(--ink-muted); text-align:center; margin:8px 0 0;">
+          신청서는 새 창에서 열립니다. 작성해 주시면 담당 상담원이 순서대로 연락드립니다.
         </p>
-      </div>
-
-      <!-- 상담 신청 (선택) -->
-      <div class="card">
-        <h2 class="card-title">📞 성장 상담 신청 (선택)</h2>
-        <p style="font-size:14px; color:var(--ink-muted); margin:0 0 10px;">
-          리포트로는 답이 안 되는 부분이 있다면 성장 상담을 신청하실 수 있습니다.<br />
-          상담은 선택입니다. 리포트만 받으셔도 됩니다.
+        <div class="ok-banner hidden" id="formOpenedBanner">신청서가 새 창에서 열렸습니다. 작성을 마치시면 성장 리포트를 보내 드립니다.</div>
+        <p class="hidden" id="formFallback" style="font-size:13px; text-align:center; margin:10px 0 0;">
+          새 창이 열리지 않으면
+          <a id="formLinkFallback" href="https://docs.google.com/forms/d/e/1FAIpQLSftNC3nXNPa6dGC5aAcS0G5D-nrZcIc56yTyPNzUG_XFu6xOA/viewform" target="_blank" rel="noopener" style="color:var(--brand-mid); font-weight:700; text-decoration:underline;">여기를 눌러 신청서 열기</a>
         </p>
-        <div style="font-size:13px; font-weight:700;">전화 받기 편한 시간</div>
-        <div class="time-grid" id="timeGrid">
-          <button type="button" data-t="10시">10시</button>
-          <button type="button" data-t="11시">11시</button>
-          <button type="button" data-t="13시">13시</button>
-          <button type="button" data-t="14시">14시</button>
-          <button type="button" data-t="15시">15시</button>
-          <button type="button" data-t="16시">16시</button>
-          <button type="button" data-t="17시">17시</button>
-          <button type="button" data-t="저녁 7시">저녁 7시</button>
+        <div style="margin-top:14px;">
+          <button type="button" class="btn-secondary" id="btnReset">다른 자녀 다시 진단하기</button>
         </div>
-        <button type="button" class="btn-primary" id="btnConsult">상담 신청 (선택)</button>
-        <p class="err-msg hidden" id="consultErr"></p>
-        <div class="ok-banner hidden" id="consultDoneBanner"></div>
       </div>
-
-      <button type="button" class="btn-secondary" id="btnReset">다른 자녀 다시 진단하기</button>
     </section>
 
     <footer class="legal">
@@ -637,33 +546,6 @@
     </footer>
   </main>
 
-  <!-- ================= ADMIN VIEW ================= -->
-  <main id="adminView" class="hidden">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-        <h2 class="card-title" style="margin:0;">📊 수집된 성장 리포트 DB</h2>
-        <div style="display:flex; gap:6px;">
-          <button type="button" class="mode-btn" id="btnRefreshLeads">새로고침</button>
-          <button type="button" class="mode-btn" id="btnDownloadCsv">CSV 다운로드</button>
-        </div>
-      </div>
-      <div id="adminStatsLine" style="font-size:13px; color:var(--ink-muted); margin:8px 0 12px;">불러오는 중...</div>
-      <div id="leadsList"></div>
-    </div>
-
-    <div class="card">
-      <h2 class="card-title">🗣️ 상담 오프닝 스크립트 (현장용)</h2>
-      <div style="font-size:13px; font-weight:700; color:var(--brand);">A형 — 리포트 신청 당일</div>
-      <div class="script-box">"안녕하세요, 키즈텐 성장상담실입니다. 방금 성장 리포트 신청해 주신 보호자님 맞으실까요?"
-(확인되면) "리포트는 방금 보내드렸어요. 받으셨는지 확인차 연락드렸습니다. 지금 통화 괜찮으실까요?"
-"네, ○○세 ○○cm로 남겨주셨는데, 부모님께서 보시기에 작다고 느끼시는 건 어느 부분 때문이었을까요?"
-※ 첫 마디에 제품명·가격·할인 금지.</div>
-
-      <div style="font-size:13px; font-weight:700; color:var(--brand); margin-top:12px;">심의 안전 표현 (되는 말 / 안 되는 말)</div>
-      <div class="script-box">❌ "키가 큽니다", "00cm 컸어요", "보장", "키성장영양제", "인증"
-✅ "어린이 키 성장에 도움을 줄 수 있음으로 인정받은 원료(HT042)입니다", "구성에 따라 다르며 전화로 안내드립니다"</div>
-    </div>
-  </main>
 </div>
 
 <script src="growth-data.js"></script>
@@ -684,20 +566,8 @@
   let state = {
     gender: "M",
     unknownGrowth: false,
-    channel: "문자",
-    consultTime: "",
     currentDiag: null,
-    leadId: null,
   };
-
-  // Init stats badge from window.initialData
-  function updateBadge(stats) {
-    if (!stats) return;
-    document.getElementById("adminCountBadge").textContent = stats.total ?? 0;
-  }
-  if (window.initialData && window.initialData.stats) {
-    updateBadge(window.initialData.stats);
-  }
 
   // Segmented controls
   document.getElementById("genderSeg").addEventListener("click", (e) => {
@@ -705,13 +575,6 @@
     if (!btn) return;
     state.gender = btn.dataset.val;
     document.querySelectorAll("#genderSeg button").forEach(b => b.classList.toggle("selected", b === btn));
-  });
-
-  document.getElementById("channelSeg").addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-val]");
-    if (!btn) return;
-    state.channel = btn.dataset.val;
-    document.querySelectorAll("#channelSeg button").forEach(b => b.classList.toggle("selected", b === btn));
   });
 
   document.getElementById("btnUnknownGrowth").addEventListener("click", () => {
@@ -726,28 +589,6 @@
       inp.disabled = false;
     }
   });
-
-  // Phone auto format
-  document.getElementById("inpPhone").addEventListener("input", (e) => {
-    const d = e.target.value.replace(/\D/g, "").slice(0, 11);
-    if (d.length <= 3) e.target.value = d;
-    else if (d.length <= 7) e.target.value = `${d.slice(0,3)}-${d.slice(3)}`;
-    else e.target.value = `${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}`;
-  });
-
-  // Marketing checkbox sync
-  const chkMktAll = document.getElementById("chkMktAll");
-  const mktBoxes = [
-    document.getElementById("chkMktSms"),
-    document.getElementById("chkMktKakao"),
-    document.getElementById("chkMktCall"),
-  ];
-  chkMktAll.addEventListener("change", () => {
-    mktBoxes.forEach(b => { b.checked = chkMktAll.checked; });
-  });
-  mktBoxes.forEach(b => b.addEventListener("change", () => {
-    chkMktAll.checked = mktBoxes.some(x => x.checked);
-  }));
 
   // Percentile calculation from 2017 Korea Growth Chart
   function calcPercentile(gender, month, height) {
@@ -898,258 +739,47 @@
     document.getElementById("stepPreview").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
-  // Step 2 -> Unlock Full Report (POST /api/leads)
-  document.getElementById("btnUnlock").addEventListener("click", async () => {
-    const errEl = document.getElementById("lockErr");
-    errEl.classList.add("hidden");
+  // Step 2 -> 성장 리포트 신청서(구글폼) 열기
+  const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSftNC3nXNPa6dGC5aAcS0G5D-nrZcIc56yTyPNzUG_XFu6xOA/viewform";
 
-    const phone = document.getElementById("inpPhone").value.trim();
-    const agreePrivacy = document.getElementById("chkPrivacy").checked;
-    const digits = phone.replace(/\D/g, "");
-    if (digits.length < 10 || !digits.startsWith("01")) {
-      errEl.textContent = "리포트를 받으실 휴대폰 번호(010-XXXX-XXXX)를 입력해 주세요.";
-      errEl.classList.remove("hidden"); return;
-    }
-    if (!agreePrivacy) {
-      errEl.textContent = "[필수] 개인정보 수집·이용에 동의해 주세요.";
-      errEl.classList.remove("hidden"); return;
-    }
-
-    const d = state.currentDiag;
-    const btn = document.getElementById("btnUnlock");
-    btn.disabled = true;
-    btn.textContent = "리포트 생성 중...";
-
-    try {
-      const res = await fetch("api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          child_age: d.age,
-          child_gender: d.gender,
-          child_height: d.height,
-          growth_1y: d.growth1y,
-          father_height: d.dad,
-          mother_height: d.mom,
-          percentile: d.pct,
-          pred_18_low: d.pred18Low,
-          pred_18_high: d.pred18High,
-          channel: state.channel,
-          phone,
-          agree_privacy: true,
-          agree_mkt_sms: document.getElementById("chkMktSms").checked,
-          agree_mkt_kakao: document.getElementById("chkMktKakao").checked,
-          agree_mkt_call: document.getElementById("chkMktCall").checked,
-        }),
-      });
-      const json = await res.json();
-      if (!res.ok || !json.ok) {
-        throw new Error(json.error || "저장에 실패했습니다.");
-      }
-      state.leadId = json.lead_id;
-      updateBadge(json.stats);
-      renderFullReport();
-    } catch (err) {
-      errEl.textContent = err.message || "서버 연결을 확인해 주세요.";
-      errEl.classList.remove("hidden");
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "성장 리포트 받기";
-    }
-  });
-
-  function renderFullReport() {
-    const d = state.currentDiag;
-    document.getElementById("fullPct").textContent = `${d.pct}백분위`;
-    document.getElementById("fullPred18").textContent = `${d.pred18Low} ~ ${d.pred18High}cm`;
-    document.getElementById("fullPred6m").textContent = `약 ${d.pct6m}백분위`;
-    document.getElementById("fullPeerSpeed").textContent = `${d.peerSpeed}cm/년`;
-
-    let speedMsg = "";
-    if (d.growth1y !== null) {
-      const diff = +(d.growth1y - d.peerSpeed).toFixed(1);
-      if (diff >= 0.5) {
-        speedMsg = `최근 1년 성장(${d.growth1y}cm)이 또래 평균(${d.peerSpeed}cm)보다 빠른 편입니다. 현재 생활 리듬을 유지하며 6개월 뒤 다시 확인해 보세요.`;
-      } else if (diff <= -0.5) {
-        speedMsg = `최근 1년 성장(${d.growth1y}cm)이 또래 평균(${d.peerSpeed}cm)보다 조금 느린 편입니다. 6개월 단위로 기록해 일시적 정체인지 흐름인지 확인해 보는 것을 권합니다.`;
-      } else {
-        speedMsg = `최근 1년 성장(${d.growth1y}cm)이 또래 평균(${d.peerSpeed}cm)과 비슷한 안정적인 속도입니다.`;
-      }
+  document.getElementById("btnUnlock").addEventListener("click", () => {
+    const banner = document.getElementById("formOpenedBanner");
+    const fallback = document.getElementById("formFallback");
+    const win = window.open(FORM_URL, "_blank");
+    if (win) {
+      win.opener = null;
+      banner.classList.remove("hidden");
+      fallback.classList.add("hidden");
+      document.getElementById("lockCard").scrollIntoView({ behavior: "smooth", block: "start" });
     } else {
-      speedMsg = `만 ${d.age}세 또래 평균 성장 속도는 연간 약 ${d.peerSpeed}cm입니다. 지금부터 6개월 단위로 키를 기록하면 우리 아이의 고유 속도를 정확히 파악할 수 있습니다.`;
-    }
-    if (d.dad && d.mom) {
-      const midParent = d.gender === "M" ? (d.dad + d.mom + 13) / 2 : (d.dad + d.mom - 13) / 2;
-      speedMsg += ` (참고: 부모 키 기준 유전적 예상치 약 ${midParent.toFixed(1)}cm)`;
-    }
-    document.getElementById("fullSpeedCompare").textContent = speedMsg;
-
-    document.getElementById("fullHabit").textContent = d.pct < 35
-      ? "잠드는 시간을 지금보다 30분 앞당겨 보세요. 깊은 수면 단계에서 성장과 관련된 생리적 리듬이 가장 활발합니다."
-      : "매일 같은 시간에 자고 일어나는 규칙적인 수면과 주 3회 이상 가벼운 줄넘기·스트레칭을 유지해 보세요.";
-
-    const items = d.age <= 7
-      ? [
-          "매일 달걀·우유·생선 등 양질의 단백질 1~2회 챙기기",
-          "취침 2시간 전 단 간식·야식 줄이기",
-          "오후 10시 이전 취침 습관 들이기",
-          "하루 20~30분 햇볕 쬐며 야외 활동하기",
-          "편식 없이 채소·칼슘 식품 번갈아 먹기",
-        ]
-      : d.age <= 12
-      ? [
-          "아침 식사 거르지 않고 단백질·탄수화물 균형 맞추기",
-          "주 3회 이상 30분 이상 유산소·점프 운동(줄넘기·농구)",
-          "스마트폰·TV는 취침 1시간 전 끄기",
-          "탄산음료 대신 물·우유 섭취 늘리기",
-          "3~6개월마다 같은 시간대에 키 측정해 기록하기",
-        ]
-      : [
-          "수면 시간 최소 7시간 이상 확보하기",
-          "가공식품·패스트푸드 줄이고 단백질·칼슘·비타민D 챙기기",
-          "장시간 앉아 있을 때 1시간마다 스트레칭하기",
-          "스트레스 관리와 규칙적인 식사 시간 지키기",
-          "성장 속도 변화가 크면 전문의 상담 고려하기",
-        ];
-    document.getElementById("fullChecklist").innerHTML = items.map(x => `<li>${x}</li>`).join("");
-
-    document.getElementById("lockCard").classList.add("hidden");
-    document.getElementById("stepFullReport").classList.remove("hidden");
-    document.getElementById("stepFullReport").scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  // Consult time selection
-  document.getElementById("timeGrid").addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-t]");
-    if (!btn) return;
-    state.consultTime = btn.dataset.t;
-    document.querySelectorAll("#timeGrid button").forEach(b => b.classList.toggle("selected", b === btn));
-  });
-
-  document.getElementById("btnConsult").addEventListener("click", async () => {
-    const errEl = document.getElementById("consultErr");
-    errEl.classList.add("hidden");
-    if (!state.consultTime) {
-      errEl.textContent = "전화 받기 편한 시간을 먼저 선택해 주세요.";
-      errEl.classList.remove("hidden");
-      return;
-    }
-    if (!state.leadId) return;
-    const btn = document.getElementById("btnConsult");
-    btn.disabled = true;
-    try {
-      const res = await fetch(`api/leads/${state.leadId}/consult`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ consult_time: state.consultTime }),
-      });
-      const json = await res.json();
-      if (json.ok) {
-        updateBadge(json.stats);
-        const banner = document.getElementById("consultDoneBanner");
-        banner.textContent = `신청 완료! 선택하신 '${state.consultTime}' 시간대에 성장상담실에서 연락드리겠습니다.`;
-        banner.classList.remove("hidden");
-      }
-    } finally {
-      btn.disabled = false;
+      banner.classList.add("hidden");
+      fallback.classList.remove("hidden");
     }
   });
+
+
+
+
 
   document.getElementById("btnReset").addEventListener("click", () => {
-    document.getElementById("stepFullReport").classList.add("hidden");
     document.getElementById("stepPreview").classList.add("hidden");
-    document.getElementById("lockCard").classList.remove("hidden");
-    document.getElementById("consultDoneBanner").classList.add("hidden");
-    state.leadId = null;
-    state.consultTime = "";
-    document.querySelectorAll("#timeGrid button").forEach(b => b.classList.remove("selected"));
+    document.getElementById("formOpenedBanner").classList.add("hidden");
+    document.getElementById("formFallback").classList.add("hidden");
+    document.getElementById("formErr").classList.add("hidden");
+    document.getElementById("inpAge").value = "";
+    document.getElementById("inpHeight").value = "";
+    document.getElementById("inpGrowth1y").value = "";
+    document.getElementById("inpGrowth1y").disabled = false;
+    document.getElementById("inpDad").value = "";
+    document.getElementById("inpMom").value = "";
+    document.getElementById("btnUnknownGrowth").classList.remove("selected");
+    state.unknownGrowth = false;
+    state.gender = "M";
+    document.querySelectorAll("#genderSeg button").forEach(b => b.classList.toggle("selected", b.dataset.val === "M"));
+    state.currentDiag = null;
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
-  // Admin mode switch
-  const clientView = document.getElementById("clientView");
-  const adminView = document.getElementById("adminView");
-  const btnClient = document.getElementById("btnModeClient");
-  const btnAdmin = document.getElementById("btnModeAdmin");
-
-  btnClient.addEventListener("click", () => {
-    btnClient.classList.add("active");
-    btnAdmin.classList.remove("active");
-    clientView.classList.remove("hidden");
-    adminView.classList.add("hidden");
-  });
-
-  async function loadAdminLeads() {
-    const res = await fetch("api/leads");
-    const json = await res.json();
-    if (!json.ok) return;
-    updateBadge(json.stats);
-    const s = json.stats;
-    document.getElementById("adminStatsLine").textContent =
-      `총 접수 ${s.total}건 · 상담 신청 ${s.consults}건 · 유효 DB ${s.valid_db}건`;
-
-    const listEl = document.getElementById("leadsList");
-    if (!json.leads.length) {
-      listEl.innerHTML = `<div style="font-size:14px; color:var(--ink-muted); padding:16px 0;">아직 접수된 리드가 없습니다. '진단 화면'에서 테스트 입력을 해보세요!</div>`;
-      return;
-    }
-    listEl.innerHTML = json.leads.map(l => {
-      const g = l.child_gender === "M" ? "남아" : "여아";
-      const mkt = [
-        l.agree_mkt_sms ? "문자" : "",
-        l.agree_mkt_kakao ? "카톡" : "",
-        l.agree_mkt_call ? "전화" : "",
-      ].filter(Boolean).join("/") || "미동의";
-      return `
-        <div class="lead-item" data-id="${l.id}">
-          <div class="lead-head">
-            <span>#${l.id} · ${l.phone} (${l.channel})</span>
-            <span class="badge">${l.status}</span>
-          </div>
-          <div style="font-size:13px; color:var(--ink-muted); margin-bottom:8px;">
-            만 ${l.child_age}세 ${g} · ${l.child_height}cm (${l.percentile}백분위) · 1년성장: ${l.growth_1y ?? "모름"} · 18세예상: ${l.pred_18_low}~${l.pred_18_high}cm<br/>
-            접수: ${l.created_at} · 상담: ${l.consult_requested ? `희망(${l.consult_time})` : "미신청"} · 광고동의: ${mkt}
-          </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            ${["신규", "통화완료", "유효DB", "무효DB"].map(st =>
-              `<button type="button" class="mode-btn ${l.status === st ? "active" : ""}" onclick="window._setLeadStatus(${l.id}, '${st}')">${st}</button>`
-            ).join("")}
-          </div>
-        </div>
-      `;
-    }).join("");
-  }
-
-  window._setLeadStatus = async (id, status) => {
-    await fetch(`api/leads/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ status }),
-    });
-    loadAdminLeads();
-  };
-
-  btnAdmin.addEventListener("click", () => {
-    btnAdmin.classList.add("active");
-    btnClient.classList.remove("active");
-    adminView.classList.remove("hidden");
-    clientView.classList.add("hidden");
-    loadAdminLeads();
-  });
-  document.getElementById("btnRefreshLeads").addEventListener("click", loadAdminLeads);
-  document.getElementById("btnDownloadCsv").addEventListener("click", async () => {
-    const res = await fetch("api/leads.csv");
-    const text = await res.text();
-    const blob = new Blob([text], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "kidsten-leads.csv";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  });
 })();
 </script>
 </body>
