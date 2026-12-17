@@ -1239,6 +1239,14 @@
     setStep(2);
     $("reportSection").scrollIntoView({ behavior: "smooth", block: "start" });
   }
+  /* ---------- 오류 문구는 고치는 순간 지우기 ---------- */
+  ["inpBirth", "inpHeight", "inpGrowth1y", "inpDad", "inpMom", "inpName", "inpPhone", "inpConcern", "chkPrivacy"].forEach((id) => {
+    const el = $(id);
+    el.addEventListener("input", () => hideErr($("formErr")));
+    el.addEventListener("change", () => hideErr($("formErr")));
+  });
+  $("genderSeg").addEventListener("click", () => hideErr($("formErr")));
+
   /* ---------- 초기화 ---------- */
   (function init() {
     setStep(1);
